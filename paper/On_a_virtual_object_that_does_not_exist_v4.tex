@@ -1,0 +1,2126 @@
+\documentclass[11pt,a4paper]{amsart}
+% Omit the directory-dependent file identifier when using pdfTeX.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hmargin=1.5cm,vmargin=2.5cm]{geometry}
+\usepackage{array,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage[unicode,colorlinks=true,linkcolor=magenta,citecolor=magenta,urlcolor=magenta,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+\urlstyle{same}
+\newtheorem{mainresult}{Theorem}
+\renewcommand{\themainresult}{\Alph{mainresult}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\G}{\mathbb G}\newcommand{\C}{\mathbb C}
+\newcommand{\reg}{\mathcal O}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\NC}{\mathcal{NC}}
+\newcommand{\rev}{\operatorname{rev}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\one}{\mathbf{1}}\newcommand{\im}{\operatorname{im}}
+\renewcommand{\arraystretch}{1.13}
+\setcounter{tocdepth}{1}\setlength{\emergencystretch}{1.3em}
+
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\mC}{\mathcal C}
+\newcommand{\mP}{\mathcal P}
+\newcommand{\vr}{\operatorname{vec}}
+\newcommand{\Rr}{\mathsf R}
+\newcommand{\Cu}{C_{\mathrm u}}
+\newcommand{\Cr}{C_{\mathrm r}}
+% The diagrams below are drawn directly in TikZ.
+% Manuscript v4, 13 December 2026. Run pdfLaTeX three times.
+\title{On a virtual object that does not exist}
+\author{J.P.\ McCarthy}
+\date{13 December 2026}
+\hypersetup{pdftitle={On a virtual object that does not exist},pdfauthor={J.P. McCarthy},pdfsubject={Proposed proof of the Maximality Conjecture, manuscript v4, 13 December 2026}}
+\begin{document}
+\begin{abstract}
+A compact (genuinely) quantum group $\mathbb{G}$ is not a group of points but a so-called virtual object given by a noncommutative $\mathrm C^*$-algebra $C(\mathbb{G})$, endowed with a comultiplication and regarded as an algebra of continuous functions on it. Quantum subgroups $\mathbb{H}\leq\mathbb{G}$ are given by appropriate quotients of the universal $\mathrm C^*$-algebra $C_{\mathrm u}(\mathbb{G})$ of continuous functions on $\mathbb{G}$. In 1998, Wang defined the quantum permutation group $S_N^+$, which admits as its largest classical subgroup the classical permutation group $S_N$. Having classified the quantum subgroups of $S_4^+$, Banica and Bichon conjectured in their 2009 paper that $S_N$ is maximal as a quantum subgroup of $S_N^+$ at every $N\geq4$, that is, that there is no exotic quantum permutation group strictly between the two. An argument of ChatGPT is presented for the nonexistence of such an exotic quantum permutation group, and hence for the Maximality Conjecture of Banica and Bichon.
+\end{abstract}
+\maketitle
+\begin{center}\begin{minipage}{0.94\linewidth}\small
+\textbf{Verification status, 13 December 2026.}
+The proposed proof awaits complete human verification. The author intends to check the entire argument personally before posting it on arXiv and submitting it to a journal. The AI declaration at the end of the paper describes the development and checking of the proof.
+\end{minipage}\end{center}
+\tableofcontents
+\section{Introduction}
+
+In 1998 Wang \cite[Theorem~3.1]{wang} discovered the quantum permutation group $S_N^+$ as the quantum automorphism group of a set of $N$ points. For $N\leq3$ this gives back the classical permutation group $S_N$. Already at four points $S_4^+$ is infinite. Banica and Bichon classified its quantum subgroups \cite[Theorem~1.1]{bb}. One consequence of the classification is that $S_4$ is maximal in $S_4^+$.
+
+The classification was announced in the survey of Banica, Bichon and Collins \cite[\S16]{bbc}, where the four-point maximality result appears as Theorem~16.2. The Maximality Conjecture appears immediately after that theorem in the survey and as Conjecture~12.1 in the classification paper \cite{bb}.
+
+\begin{mainresult}\label{main}
+For every $N\geq4$, the classical permutation group $S_N$ is a maximal quantum subgroup of the quantum permutation group $S_N^+$.
+\end{mainresult}
+
+A counterexample would be an \emph{exotic quantum permutation group} \cite[\S5]{analysis}, that is, a quantum group $\G$ such that
+\[
+                        S_N\lneq\G\lneq S_N^+ .
+\]
+Since $S_N$ is the largest classical subgroup of $S_N^+$, such a $\G$ would be genuinely quantum.
+
+\newpage
+Banica proved maximality at five points \cite[Theorem~7.10]{banica}. A different way of approaching the conjecture is to fix the order of the moments of the entries of the fundamental representation, and allow $N$ to vary. How soon could the Haar state of an exotic quantum permutation group differ from that of $S_N^+$? An argument of Freslon and Speicher gives agreement through order five \cite[Appendix~A]{levels}.
+
+The present paper is the culmination of a programme of AI-assisted investigations into the Maximality Conjecture. In the first version of \cite{levels}, submitted on 23 March 2026, the author's approach to maximality at moment level six left a five-dimensional gap. The matrix of the $66$ Tannaka--Krein operations on the $71$ crossing-partition vectors had generic rank $66$. For generic $N\geq6$, and by direct computation for $N=6$, maximality was established at easiness--moment level $(31,6)$ \cite[v1, Theorem~7.8]{levels}. This ruled out a distinguishing linear combination of at most $31$ crossing-partition vectors. An argument of ChatGPT accounted for the remaining five dimensions. The second version of \cite{levels}, submitted on 29 October 2026, established maximality at moment level six for all $N$ \cite[v2, Theorem~7.10]{levels}.
+
+Teo Banica's programme of AI-assisted mathematics on Hexagon gave renewed impetus to these investigations, in particular the work of Claude and Teo \cite{hex1}, followed by the uniform moment-level results of \cite{hex2}. Question~6.12 of \cite{hex1} returns to the finite case raised in \cite[before Proposition~5.12]{analysis}. The proof of finite maximality is included in Appendix~\ref{a:finite}.
+
+Suppose that an exotic quantum permutation group exists. In the language of \cite{levels}, take a first intertwiner distinguishing its Tannaka--Krein dual from that of $S_N^+$. Applying Tannaka--Krein operations gives further intertwiners. In lower degrees these must already be intertwiners for $S_N^+$. The resulting estimates involve the characters of the irreducible representations of $S_N^+$ restricted to $\G$. These characters are polynomials in the fundamental character of $\G$. Figure~\ref{fig:scheme} indicates how the estimates are used.
+
+For $N\geq7$ the estimates are incompatible on evaluating the fundamental representation at a transposition. The fundamental character counts fixed points there, giving $N-2$. At six points this gives only four, and the argument requires a larger value. Principal graph stability and a finite-dimensional exclusion supply a suitable point of the reduced spectrum of the character. The estimates are therefore proved in Section~\ref{s:ordered} with the coefficients of the representation in their original order, before passing to either a classical permutation or a spectral value.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,box/.style={draw,rounded corners=1.5pt,inner sep=4pt,align=center},arr/.style={->,shorten <=1pt,shorten >=1pt}]
+\node[box] (a) at (0,0) {$S_N\lneq\G\lneq S_N^+$, $N\geq6$\\first distinguishing degree $k\geq7$};
+\node[box] (b) at (0,-1.23) {Rotate the intertwiner and compose with its adjoint\\apply minimality in degrees less than $k$};
+\node[box] (c) at (0,-2.46) {Estimates for the fundamental character\\Sections~\ref{s:intervals} and~\ref{s:ordered}};
+\node[box] (d) at (-3.75,-3.95) {$N\geq7$\\a transposition fixes $N-2$ points};
+\node[box] (e) at (2.65,-3.95) {$N=6$\\seek a spectral value in $(237/50,6)$};
+\node[box] (f) at (4.57,-5.35) {Principal graph stability\\norm greater than $237/50$};
+\node[box] (g) at (.53,-5.35) {Finite maximality\\$6$ cannot be isolated};
+\node[box] (h) at (2.55,-6.8) {Incompatible estimates\\Section~\ref{s:six}};
+\node[box] (i) at (-3.75,-6.8) {Incompatible estimates\\Section~\ref{s:seven}};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](c)--(e);
+\draw[arr](d)--(i);\draw[arr](e)--(f);\draw[arr](e)--(g);
+\draw[arr](f)--(h);\draw[arr](g)--(h);
+\end{tikzpicture}
+\caption{The two applications of the estimates. Appendix~\ref{a:computations} gives the exact calculations in Sections~\ref{s:seven} and~\ref{s:six}.}\label{fig:scheme}
+\end{figure}
+
+\clearpage
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\subsection{Notation}\label{s:notation}
+As in \cite[\S1.1]{levels}, the parameter $N$ is suppressed in the partition maps and Tannaka--Krein duals. The same symbols $\NC$ and $\mP$ denote the partition categories and their concrete duals at $N$.
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{0pt}
+\newcommand{\topic}[1]{\multicolumn{2}{@{}l@{}}{\emph{#1}}\\*[3pt]}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.285\linewidth}>{\raggedright\arraybackslash}p{.685\linewidth}@{}}
+\textbf{Notation}&\textbf{Meaning}\\
+\hline
+\endfirsthead
+\textbf{Notation}&\textbf{Meaning}\\
+\hline
+\endhead
+\topic{Quantum permutation groups and representations \quad Sections~\ref{s:groups}--\ref{s:duality}}
+$[N],\ S_N,\ S_N^+$ & The set $\{1,\ldots,N\}$, its permutation group and its quantum permutation group.\\
+$\G,\ \mathbb H\leq\G$ & A quantum permutation group on $N$ points and a quantum subgroup as in Definition~\ref{d:qpg}. An exotic $\G$ satisfies $S_N\lneq\G\lneq S_N^+$.\\
+$\reg(\G),\ \Delta,\ \varepsilon,\ S$ & The Hopf $*$-algebra of regular functions, its comultiplication, counit and antipode.\\
+$\Cu(\G),\ \Cr(\G),\ h_\G$ & The universal and reduced completions and the Haar state.\\
+$u=(u_{ij}),\ v,\ w$ & The fundamental representation. In Definition~\ref{d:qpg} the images for $\G$ and $\mathbb H$ are distinguished as $v$ and $w$. In \eqref{e:Ek}, $w$ denotes a unit fixed vector.\\
+$H,\ H^r,\ U_r$ & $H=\C^N$, $H^r=H^{\otimes r}$ and $U_r=u^{\otimes r}$, with $H^0=\C$ and $U_0=1$.\\
+$I,\ \rev I,\ e_I$ & A word $i_1\cdots i_r$, its reversal and the vector $e_{i_1}\otimes\cdots\otimes e_{i_r}$. In $U_r(I,J)$ the factors occur in word order.\\
+$\chi,\ p_a,\ \Tr$ & The fundamental character $\chi=\sum_a p_a$, where $p_a=u_{aa}$. The matrix trace is unnormalised.\\[4pt]
+\topic{Partitions and Tannaka--Krein duals \quad Section~\ref{s:duality}}
+$\mP(k,\ell),\ \mP(k)$ & Partitions with $k$ upper and $\ell$ lower points, and partitions of $[k]$, identified with $\mP(0,k)$.\\
+$\NC,\ \mathcal{CR}$ & Non-crossing partitions and partitions containing a crossing, respectively.\\
+$\delta_p,\ T_p,\ \xi_p$ & The indicator that indices agree on each block of $p$, the associated partition map and, for $p\in\mP(k)$, its vector $T_p(1)$. Different blocks may have equal indices.\\
+$\mC=\mathcal C_{\G}$ & The concrete Tannaka--Krein dual of $\G$. The inclusions of the intertwiner spaces are given in \eqref{e:hom}.\\
+$\hom_{\mC}(k,\ell)$ & Intertwiners $T:H^k\to H^\ell$ for $\G$. In particular $\hom_{\mC}(0,k)$ is identified with $\operatorname{Fix}(U_k)$.\\
+$\langle\NC,z\rangle$ & The Tannaka--Krein dual generated by $\NC$ and $z$.\\[4pt]
+\topic{Tannaka--Krein operations \quad Section~\ref{s:ops}}
+$\Op_{\mC}(a,b;c,d)$ & Operations taking $\hom_{\mC}(a,b)$ into $\hom_{\mC}(c,d)$.\\
+$\Op_{\mC}(k,\ell),\ \Op_{\mC}(k)$ & Abbreviations for $\Op_{\mC}(0,k;0,\ell)$ and $\Op_{\mC}(k,k)$.\\
+$L_T,\ R_T,\ \otimes_T,\ {}_T\!\otimes$ & Left and right composition by $T$, and tensoring with $T$ on the right and left, respectively.\\
+$\eta,\ M$ & The singleton $\eta(1)=\sum_a e_a$ and the merge $M(e_a\otimes e_b)=\delta_{ab}e_a$.\\
+$R_A$ & Restriction to $A\subseteq[k]$. Summing over the other positions gives a factor $N$ for each block lost.\\
+$S_x,\ M_{x,x+1},\ S_{x,x+1}$ & Singleton capping at $x$, merging adjacent positions and semi-circle capping $S_xM_{x,x+1}$. On fixed vectors $M_{k,1}=M_{1,2}T_r$.\\
+$\rot_L^m,\ \rot_R^m$ & Left-side and right-side rotations. Positive $m$ means anticlockwise and negative $m$ means clockwise.\\
+$b_q,\ T_{z,t},\ \vr$ & The $q$ nested pairs, the right-side rotation $\rot_R^q(z)$ from $H^q$ to $H^t$, and its inverse operation $\rot_R^{-q}$. The input word is reversed in \eqref{e:bend}.\\
+$T_r,\ T_{r^n},\ \overline{T_s}$ & Cyclic rotation \eqref{e:rotation}, its iterates and conjugate-linear reflection on fixed spaces. Here $r$ is the cycle and $s$ the reflection.\\[4pt]
+\topic{The first distinguishing degree \quad Section~\ref{s:first}}
+$k,\ E_k,\ Q,\ w$ & The least degree in which the fixed spaces differ, their orthogonal difference, the projection onto $\hom_{\NC}(0,k)$ and a unit vector in $E_k$ as in \eqref{e:Ek}.\\
+$\operatorname{red}_{\mathcal{CR}}$ & Removal of the non-crossing terms. This is well defined for $k\leq N$. The orthogonal projection $1-Q$ is defined for all $k$.\\
+\pagebreak
+\topic{The highest summand and complementary intervals \quad Sections~\ref{s:highest}--\ref{s:gram}}
+$W_i,\ P_i,\ v_i$ & The joint kernel in \eqref{e:W}, its orthogonal projection and the irreducible of $S_N^+$ on $W_i$. Only internal merges occur here.\\
+$d_i(x),\ d_i,\ F_i(x)$ & The character polynomial in \eqref{e:fusion}, the dimension $d_i=d_i(N)$ and the ratio $d_i(x)/d_i$. Thus $\chi_{W_i}=d_i(\chi)$.\\
+$\Rr_q,\ \rho_r,\ \rho_q^{\rm last}$ & Word reversal and the Gram matrices for complementary intervals of lengths $r,q$ with $r+q=k$. For $T=T_{w,r}$, $\rho_r=TT^*$ and $T^*T=\Rr_q\overline{\rho_q^{\rm last}}\Rr_q$ by \eqref{e:gram}.\\
+$\Delta_r$ & $\rho_r-P_r/d_r$, zero for $2r<k$. At $2r=k$ its inverse rotation belongs to $E_k$ by \eqref{e:equal}.\\[4pt]
+\topic{Boundary conditions \quad Section~\ref{s:conditional}}
+$\Pi_a,\ \Pi'_b,\ Q_i^a,\ B_i^{ab}$ & The first two projections prescribe first letter $a$ and last letter $b$. On $W_i$, $Q_i^a$ excludes $a$ at the start and $B_i^{ab}$ also excludes $b$ at the end.\\
+$\mathcal Q_i,\ \mathcal B_i,\ \rho_i^a,\ \rho_i^{ab}$ & The projections assembled from $Q_i^a,B_i^{ab}$, and the blocks of $\rho_{i+1},\rho_{i+2}$ with one or two prescribed ends. See \eqref{e:conditional}.\\
+$\ell_i(x),\ \ell_i,\ L_i(x)$ & The polynomial in \eqref{e:polys}, the rank $\ell_i=\Tr Q_i^a=\ell_i(N)$ and the ratio $\ell_i(x)/\ell_i$.\\
+$c_i,\ \gamma_i$ & The coefficients in \eqref{e:block}, with $c_i=N\ell_{i-1}/d_i$ and $\gamma_i=d_{i-1}/(N\ell_{i-1})$.\\[4pt]
+\topic{Changing the input interval and taking traces \quad Sections~\ref{s:intervals}--\ref{s:seven}}
+$\tau,\ P_\tau,\ \ev_\tau$ & A transposition, its permutation matrix and evaluation at $\tau$ on $\Cu(\G)$. Thus $\ev_\tau(\chi)=N-2$.\\
+$m,\ j,\ b,\ t$ & $m=\lfloor k/2\rfloor$, $j=m+1$, $b=k-j$. In \eqref{e:rearrange}, the new input has length $2t$, with $t=\lfloor(k-1)/4\rfloor$.\\
+$A_t,\ \mathcal H_i,\ S,\ J$ & The middle semi-circle capping on $W_t\otimes W_t$, the space with a shared letter, its middle singleton capping and the projected duplication of the middle letter.\\
+$\mathsf H_a,\ \mathsf H,\ \mathsf K_{ab},\ \mathsf K$ & The differences in the one- and two-endpoint blocks and the corresponding fixed vectors in Sections~\ref{s:one} and~\ref{s:two}.\\
+$\lambda_i,\ \kappa_i$ & The factors for which $S^*/\sqrt{\lambda_i}$ and $J/\sqrt{\kappa_i}$ embed the lower summands isometrically, by \eqref{e:Slambda} and \eqref{e:Jkappa}.\\
+$\pi,\ \zeta,\ x$ & In Section~\ref{s:ordered}, a $*$-representation and a unit vector with $\pi(\chi)\zeta=x\zeta$. In Definition~\ref{d:qpg}, $\pi$ denotes the Hopf $*$-quotient.\\
+$t_i,\ s_i$ & The traces $\Tr(U_{i+1}\mathcal Q_i)=\chi\ell_i(\chi)$ and $\Tr(U_{i+2}\mathcal B_i)=\chi d_{i+1}(\chi)$ in \eqref{e:t}--\eqref{e:s}.\\
+$H_s,\ R_s$ & Bounds for the squared norms of the lists projected to $W_s,W_{s-1}$, respectively, in \eqref{e:H}--\eqref{e:R}.\\
+$v,\ u_0,\ C,\ \mathcal M$ & In even degree the lengths of $A,B$ in Section~\ref{s:one}, $\|\mathsf H\|_{\HS}^2$ and the maximum of $\|T_{w,m}\|_{\op}$ over unit vectors in $E_k$. See Proposition~\ref{p:even}.\\
+$T_-,\ T_+,\ z,\ D(z)$ & For $T$ obtained by rotating $\mathsf H$, its lower and upper input restrictions, $z=\|T_-\|_{\HS}^2/C$ and the bound on $\mathcal M$ for even $m$ in \eqref{e:z}.\\
+$\iota,\ R,\ T'$ & The lower input isometry, $R=\vr(T\iota)\in E_k$ and the rotation $\rot_R^m(T_r^{m-1}R)$ with $m$ inputs and $m$ outputs.\\
+$\alpha(y),\ A,\ B$ & The larger root of $t^2-(y-2)t+1=0$ for $y>4$, with $A=\alpha(N)$ and $B=\alpha(N-2)$ in Section~\ref{s:seven}.\\[4pt]
+\topic{The principal graph and the reduced spectrum \quad Sections~\ref{s:principal}--\ref{s:interior}}
+$\mathcal A_{r,+},\ Q_{\G}^{(r)},\ \delta$ & The positive $r$-box space $\operatorname{Fix}(U_r)$, the Haar projection onto it and the modulus $\sqrt6$ at six points.\\
+$\Gamma=\Gamma_+,\ o,\ A_\Gamma,\ n_r(v)$ & The principal graph, its root, its adjacency matrix and the number of walks of length $r$ from $o$ to $v$. See \eqref{e:rootedcounts}.\\
+$D,\ L,\ x_0$ & The first branching depth $k-1$, the reduced norm $\|\chi\|_{\Cr(\G)}=\|A_\Gamma\|^2$ and the threshold $237/50$. The spectral value sought satisfies $x_0<x<6$.\\
+$\lambda,\ R_v,\ \omega$ & The number $\sqrt{x_0}$, the ratio $\lambda z_v/z_p$ for a child $v$ of $p$ in the tree and the function propagating lower bounds in Lemma~\ref{l:graph}.\\
+\end{longtable}
+\endgroup
+\clearpage
+
+\section{Quantum permutation groups and their intertwiners}\label{s:fixed}
+
+\subsection{Quantum permutation groups}\label{s:groups}
+The conventions for compact matrix quantum groups are those of \cite[\S2]{levels}. See Woronowicz \cite{wo1} and, for expositions, Banica \cite[Chs.~2--4 and~9]{ba1} and Freslon \cite[\S\S1.2--1.3, 2.1 and~3.1--3.3]{fr1}.
+
+Write $[N]=\{1,\ldots,N\}$. A matrix $u=(u_{ij})_{i,j\in[N]}$ over a unital $C^*$-algebra is a \emph{magic unitary} if the entries in each row and each column are pairwise orthogonal projections with sum one. Wang's quantum permutation group $S_N^+$ is given by
+\[
+  \Cu(S_N^+)=C^*\big(u_{ij}\ (i,j\in[N])\colon u\text{ is a magic unitary}\big),
+       \qquad \Delta(u_{ij})=\sum_{a=1}^N u_{ia}\otimes u_{aj},
+\]
+where the $C^*$-algebra is universal \cite[Theorem~3.1]{wang}. The unital $*$-algebra generated by the $u_{ij}$ is the Hopf $*$-algebra $\reg(S_N^+)$ of regular functions. The counit and antipode are given by $\varepsilon(u_{ij})=\delta_{ij}$ and $S(u_{ij})=u_{ji}$.
+
+For a compact quantum group $\G$ write $\reg(\G)$ for its Hopf $*$-algebra of regular functions and $\Cu(\G)$ for its completion in the universal $C^*$-norm.
+
+\begin{definition}\label{d:qpg}
+A \emph{quantum permutation group} on $N$ points is a quantum subgroup $\G\leq S_N^+$, given by a surjective Hopf $*$-homomorphism
+\[
+              \pi:\reg(S_N^+)\twoheadrightarrow\reg(\G).
+\]
+The matrix $v=(\pi(u_{ij}))_{i,j=1}^N$ is the fundamental representation of $\G$.
+
+Given two quantum permutation groups $\G$ and $\mathbb H$ on $N$ points, with fundamental representations $v$ and $w$ respectively, write $\mathbb H\leq\G$ if there exists a surjective Hopf $*$-homomorphism
+\[
+       \reg(\G)\twoheadrightarrow\reg(\mathbb H),\qquad v_{ij}\longmapsto w_{ij}.
+\]
+Passing to the universal completions gives a quotient $\Cu(\G)\twoheadrightarrow\Cu(\mathbb H)$. Where no confusion arises, the fundamental representation of a quantum permutation group will also be denoted by $u$.
+\end{definition}
+
+In the commutative quotient each character takes a magic unitary to a permutation matrix. Conversely, every permutation matrix satisfies the relations. Thus the abelianisation of $\Cu(S_N^+)$ is $C(S_N)$, with $u_{ij}(\sigma)=\delta_{i,\sigma(j)}$. For $S_N\leq\G\leq S_N^+$ the maps on regular functions are
+\[
+ \reg(S_N^+)\twoheadrightarrow\reg(\G)\twoheadrightarrow\reg(S_N).
+\]
+In particular, evaluation at $\sigma\in S_N$ makes sense on $\Cu(\G)$.
+
+By \cite[Theorem~4.2]{wo1}, see also \cite[\S5.2]{fr1}, the Haar state $h_\G$ is characterised by
+\[
+   (h_\G\otimes\id)\Delta(f)=h_\G(f)1=(\id\otimes h_\G)\Delta(f)
+       \qquad(f\in\reg(\G)).
+\]
+Write $\Cr(\G)$ for the image of $\Cu(\G)$ in the GNS representation of $h_\G$. The Haar state is faithful on $\Cr(\G)$, and is tracial since $S^2=\id$ \cite[Corollary~1.7.5 and Proposition~1.7.9]{nt}. In general, the reduced algebra $\Cr(\G)$ need not admit any characters. The point evaluations used here are characters of $\Cu(\G)$. In Section~\ref{s:six} evaluation at a spectral value of the fundamental character $\chi$ is defined on the commutative subalgebra $C^*(1,\chi)$ of $\Cr(\G)$. Its extension to $\Cr(\G)$ is only required to be a state.
+
+\subsection{Tannaka--Krein duality}\label{s:duality}
+Put $H=\C^N$ with orthonormal basis $(e_i)_{i\in[N]}$, $H^r=H^{\otimes r}$ and $H^0=\C$. Write $I=i_1\cdots i_r$ for $\mathbf i\in[N]^r$, $e_I=e_{i_1}\otimes\cdots\otimes e_{i_r}$, and $\rev I=i_r\cdots i_1$. Put
+\[
+ U_r(I,J)=[u^{\otimes r}]_{\mathbf i,\mathbf j}
+     =u_{i_1j_1}\cdots u_{i_rj_r},\qquad U_0=1,\qquad
+ \chi=\sum_{a=1}^Nu_{aa}.
+\]
+Thus $\chi$ is the fundamental character. By distributivity $\Tr U_r=\chi^r$, with the factors in the order displayed above. The inner product is antilinear in its first variable. Traces, partial traces and Hilbert--Schmidt norms of numerical matrices are unnormalised.
+
+Following \cite[\S4]{levels}, write $\mC=\mathcal C_{\G}$ for the concrete Tannaka--Krein dual of $\G$. Its objects are the tensor powers of $u$. For $k,\ell\geq0$, the space $\hom_{\mC}(k,\ell)$ consists of the linear maps $T:H^k\to H^\ell$ satisfying
+\[
+                  Tu^{\otimes k}=u^{\otimes\ell}T.
+\]
+Here and below the entries of a numerical matrix are identified with scalar multiples of the unit of the algebra of functions. In particular, identifying $T:\C\to H^s$ with $T(1)$ gives
+\[
+  \hom_{\mC}(0,s)=\operatorname{Fix}(U_s)
+  =\{z\in H^s:\textstyle\sum_J U_s(I,J)z(J)=z(I)1\ \text{for each }I\}.
+\]
+Applying the quotient maps to the intertwining equations gives
+\begin{equation}\label{e:hom}
+ \hom_{\NC}(r,s)\subseteq\hom_{\mC}(r,s)\subseteq\hom_{\mP}(r,s),
+ \qquad \mathcal C_{S_N^+}=\NC,\quad \mathcal C_{S_N}=\mP .
+\end{equation}
+
+Here, as in \cite[Theorem~4.7]{levels}, the categories of non-crossing partitions $\NC$ and of all partitions $\mP$ also denote the corresponding concrete duals at parameter $N$. Put $r$ points on an upper row and $s$ points on a lower row. For $p\in\mP(r,s)$ put the indices of $J$ on the upper row and those of $I$ on the lower row, from left to right. The partition map $T_p:H^r\to H^s$ has entry
+\[
+    [T_p]_{\mathbf i,\mathbf j}=\delta_p(\mathbf i,\mathbf j)
+    =\begin{cases}
+     1&\text{if the indices agree on every block of }p,\\
+     0&\text{otherwise}.
+    \end{cases}
+\]
+Different blocks may receive equal indices. For $p\in\mP(k)=\mP(0,k)$ write $\xi_p=T_p(1)$. The two identifications in \eqref{e:hom} are the assertions
+\[
+ \hom_{\NC}(r,s)=\operatorname{span}(T_p\colon p\in\NC(r,s)),\qquad
+ \hom_{\mP}(r,s)=\operatorname{span}(T_p\colon p\in\mP(r,s))
+\]
+of Banica and Collins \cite[Proposition~2.1]{bc} in the non-crossing case and the classical description recalled by Banica and Speicher \cite[Theorem~1.10]{bs} in the other case. No assumption of easiness is made on $\G$. A linear combination of the $\xi_p$ can belong to $\hom_{\mC}(0,k)$ without its individual terms belonging to that space.
+
+Haar averaging gives the orthogonal projection onto $\hom_{\mC}(0,r)$ \cite[Proposition~4.3]{wo1}. Its $(I,J)$ entry and its trace are, respectively,
+\[
+   h_\G(u_{i_1j_1}\cdots u_{i_rj_r}),\qquad
+   h_\G(\chi^r)=\dim\hom_{\mC}(0,r).
+\]
+Consequently equality of the fixed spaces in \eqref{e:hom} for $S_N^+$ and $\G$ in degree $r$ is equivalent to equality of all the corresponding Haar moments of order $r$. By inclusion, equality of the two dimensions already suffices.
+
+\subsection{Tannaka--Krein operations}\label{s:ops}
+A Tannaka--Krein operation in $\Op_{\mC}(a,b;c,d)$ takes $\hom_{\mC}(a,b)$ into $\hom_{\mC}(c,d)$ \cite[\S4.3]{levels}. Write $\Op_{\mC}(k,\ell)=\Op_{\mC}(0,k;0,\ell)$ and $\Op_{\mC}(k)=\Op_{\mC}(k,k)$. For $T\in\hom_{\mC}(a,b)$ the operations of composition are
+\[
+ \begin{aligned}
+ L_T:\hom_{\mC}(s,a)&\longrightarrow\hom_{\mC}(s,b),& A&\longmapsto TA,\\
+ R_T:\hom_{\mC}(b,s)&\longrightarrow\hom_{\mC}(a,s),& B&\longmapsto BT .
+ \end{aligned}
+\]
+For $A\in\hom_{\mC}(c,d)$ the operations $\otimes_T$ and $ {}_T\!\otimes$ give $A\otimes T$ and $T\otimes A$, respectively. Taking adjoints sends $\hom_{\mC}(a,b)$ to $\hom_{\mC}(b,a)$. Indeed taking adjoints in $TU_a=U_bT$ gives $U_a^*T^*=T^*U_b^*$, and multiplying by $U_a$ on the left and $U_b$ on the right gives $T^*U_b=U_aT^*$.
+
+The singleton and merge maps are
+\[
+   \eta:\C\to H,\quad \eta(1)=\sum_a e_a,\qquad
+   M:H^2\to H,\quad M(e_a\otimes e_b)=\delta_{ab}e_a.
+\]
+Thus $\eta^*\eta=N$ and $M^*\eta(1)=\sum_a e_a\otimes e_a$. For $A\subseteq[k]$ the restriction $R_A$ retains the positions in $A$ in increasing order and sums over the other indices. It is the tensor product of $\id_H$ at positions in $A$ and $\eta^*$ at the other positions, so $R_A\in\hom_{\NC}(k,|A|)$ \cite[Proposition~4.8]{levels}. On partition vectors
+\[
+ R_A\xi_p=N^{c}\xi_{R_A(p)},\qquad
+ c=\#\{B\in p:B\cap A=\varnothing\}.
+\]
+Indeed each block lost on restricting $p$ has $N$ possible labels, independently of the others. The label of any block meeting $A$ is already prescribed. The singleton cappings and merge maps of \cite[\S7.1]{levels} are
+\begin{align*}
+ S_x&=R_{[k]\setminus\{x\}}
+   =\id^{\otimes(x-1)}\otimes\eta^*\otimes\id^{\otimes(k-x)}
+                   &&(1\leq x\leq k),\\
+ M_{x,x+1}&=\id^{\otimes(x-1)}\otimes M\otimes\id^{\otimes(k-x-1)}
+                   &&(1\leq x<k).
+\end{align*}
+Both belong to $\hom_{\NC}(k,k-1)$. For example, $(S_2z)_{ac}=\sum_b z_{abc}$ and $(M_{1,2}z)_{ac}=z_{aac}$. Thus capping a singleton of $p$ gives $S_x\xi_p=N\xi_{R_{[k]\setminus\{x\}}(p)}$. If $x$ belongs to a larger block the factor $N$ is absent. The semi-circle capping $S_{x,x+1}=S_x M_{x,x+1}$ sums over equal neighbours and removes both \cite[Definition~5.2]{levels}.
+
+\begin{center}
+\begin{tabular}{c@{\qquad\qquad}c@{\qquad\qquad}c@{\qquad\qquad}c@{\qquad\qquad}c}
+\tikz[baseline=0pt]{\draw (0,0)--(0,.52);} &
+\tikz[baseline=0pt]{\draw (-.34,.86)--(-.34,.39)--(.34,.39)--(.34,.86)
+                          (0,.39)--(0,0);} &
+\tikz[baseline=0pt]{\draw (-.18,0)--(-.18,.52)--(.18,.52)--(.18,0);} &
+\tikz[baseline=0pt]{\draw (-.36,.86)--(-.36,0) (0,.86)--(0,.55) (.36,.86)--(.36,0);} &
+\tikz[baseline=0pt]{\draw (-.36,.86)--(-.36,.34)--(0,.34)--(0,.86) (.36,.86)--(.36,0);}\\[1ex]
+$\eta:0\to1$&$M:2\to1$&$M^*\eta:0\to2$&$S_2:3\to2$&$S_{1,2}:3\to1$
+\end{tabular}
+\end{center}
+
+In $\rot_L^m$ and $\rot_R^m$ the sign of $m$ specifies the direction of rotation, positive for anticlockwise and negative for clockwise. In particular
+\[
+ \begin{aligned}
+ \rot_R^m:\hom_{\mC}(a,b)&\to\hom_{\mC}(a+m,b-m),\\
+ \rot_L^{-m}:\hom_{\mC}(a,b)&\to\hom_{\mC}(a+m,b-m)
+ \end{aligned}
+ \qquad(-a\leq m\leq b).
+\]
+For $q\geq0$ let $b_q\in\hom_{\NC}(0,2q)$ be given by $b_q(1)=\sum_{J\in[N]^q} e_J\otimes e_{\rev J}$. For $z\in\hom_{\mC}(0,t+q)$ the $q$ nested pairs give
+\begin{equation}\label{e:bend}
+ T_{z,t}:=\rot_R^q(z)=(\id_{H^t}\otimes b_q^*)(z\otimes\id_{H^q}),\qquad
+ [T_{z,t}]_{I,J}=z(I,\rev J).
+\end{equation}
+Thus the last $q$ lower points move up the right side and become the inputs, in reverse order. Moving the first $q$ lower points up the left side instead gives $[\rot_L^{-q}(z)]_{I,J}=z(\rev J,I)$. Figure~\ref{main:figbending} illustrates the case $t=q=2$. The inverse of the right-side rotation in \eqref{e:bend} is $\rot_R^{-q}$, also denoted by $\vr$ when the two lengths are understood. It takes $T$ to $(T\otimes\id_{H^q})b_q$. In particular $\|T_{z,t}\|_{\HS}=\|z\|$.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.85, line width=.65pt]
+ \draw (0,0) .. controls (0,1.2) and (3,1.2) .. (3,0);
+ \draw (1,0) .. controls (1,.55) and (2,.55) .. (2,0);
+ \foreach \x/\lab in {0/{j_1},1/{j_2},2/{j_2},3/{j_1}}{
+  \fill (\x,0) circle (1.7pt); \node[below] at (\x,0) {$\lab$};}
+ \node at (1.5,-1.05) {$b_2(1)=\sum_{j_1,j_2}e_{j_1j_2j_2j_1}$};
+ \begin{scope}[xshift=5cm]
+  \draw (0,0) rectangle (3.2,.65); \node at (1.6,.325) {$w$};
+  \draw (.5,0)--(.5,-1.15); \draw (1.3,0)--(1.3,-1.15);
+  \draw (2.9,0) .. controls (2.9,-.6) and (3.8,-.6) .. (3.8,0)--(3.8,1.5);
+  \draw (2.1,0) .. controls (2.1,-1.05) and (4.6,-1.05) .. (4.6,0)--(4.6,1.5);
+  \node[below] at (.5,-1.15) {$i_1$}; \node[below] at (1.3,-1.15) {$i_2$};
+  \node[above] at (3.8,1.5) {$j_1$}; \node[above] at (4.6,1.5) {$j_2$};
+  \node at (2.4,-2.05) {$(T_{w,2})_{i_1i_2,j_1j_2}=w_{i_1i_2j_2j_1}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The right-side rotation $\rot_R^2$ and the reversal of the input indices. The two legs retained below form the output row and the two rotated to the top form the input row.}
+\label{main:figbending}
+\end{figure}
+
+For example, given $z\in\hom_{\mC}(0,3)$, the columns of $A_z=\rot_R^1(z)\in\hom_{\mC}(1,2)$ are
+\[
+       A_z(e_\ell)=\sum_{i,j}z_{ij\ell}\,e_i\otimes e_j .
+\]
+Reading one column is an ordinary matrix calculation. For $z$ with $z_{ij\ell}=\delta_{j\ell}$ the column is $\eta(1)\otimes e_\ell$, which is not even fixed by $S_N$ for $N>1$. The singleton capping, on the other hand, is composition with $\eta$,
+\[
+      S_3 z=R_{\{1,2\}}z=A_z\eta(1)
+           =\sum_\ell A_z(e_\ell)\in\hom_{\mC}(0,2).
+\]
+There is no normalising factor in this sum.
+
+Rotating the last point to the top right and then down the left side gives the rotation $T_r=\rot_L^1\circ\rot_R^1$ of \cite[Proposition~4.9]{levels}, where $r=(1\,2\,\cdots\,k)$. Thus
+\begin{equation}\label{e:rotation}
+ T_r e_{i_1\cdots i_k}=e_{i_ki_1\cdots i_{k-1}},\qquad
+ (T_r z)_{i_1\cdots i_k}=z_{i_2\cdots i_ki_1}.
+\end{equation}
+Its iterates $T_{r^n}$ are in $\Op_{\mC}(k)$. The same construction applies to $\NC$. This assertion concerns the fixed spaces. It does not require the permutation of the $k$ tensor positions to intertwine $U_k$ with itself.
+
+For the reflection $s:i\mapsto k+1-i$, the conjugate-linear reflection of \cite[Proposition~4.9]{levels} is given by $(\overline{T_s}z)(I)=\overline{z(\rev I)}$. Thus for $T\in\hom_{\mC}(q,t)$ with $q+t=k$,
+\[
+ [\overline{T_s}\vr(T)]_{J,\rev I}
+     =\overline{[\vr(T)]_{I,\rev J}}
+     =\overline{T_{I,J}}=[\vr(T^*)]_{J,\rev I}.
+\]
+
+\subsection{The first distinguishing degree}\label{s:first}
+Suppose henceforth that $N\geq6$ and that $\G$ is exotic. Woronowicz's reconstruction theorem \cite[Theorem~1.3]{wor} gives strict inclusions
+\[
+                         \NC\lneq\mC\lneq\mP .
+\]
+Indeed the concrete intertwiner spaces determine the Hopf $*$-algebra of regular functions with its generating matrix. In the formulation of Malacarne \cite[Theorem~1.1 and p.~158]{mal}, the identities, composition, tensor product and adjoint are available, and the required duality morphism is $b_1=M^*\eta$. Directly,
+\[
+   (b_1^*\otimes\id_H)(\id_H\otimes b_1)e_i
+       =\sum_j\delta_{ij}e_j=e_i .
+\]
+Thus equality throughout either inclusion of intertwiner spaces would force equality of the corresponding quantum groups.
+
+Take $A\in\hom_{\mC}(q,t)\setminus\hom_{\NC}(q,t)$. By Frobenius reciprocity, in the form of the right-side rotations in \eqref{e:bend},
+\[
+  \rot_R^{-q}(A)\in\hom_{\mC}(0,t+q)\setminus\hom_{\NC}(0,t+q).
+\]
+Otherwise applying $\rot_R^q$ in $\NC$ would give $A\in\hom_{\NC}(q,t)$. See \cite[Theorem~2.2.6]{nt} for Frobenius reciprocity and \cite[Theorem~7.1]{levels} for this application to maximality. There is therefore a least $k$ at which the two fixed spaces differ. If some $z\in\hom_{\mC}(0,6)$ were outside $\hom_{\NC}(0,6)$, maximality at moment level six \cite[Theorem~7.10]{levels} would give
+\[
+                    \mP=\langle\NC,z\rangle\leq\mC,
+\]
+a contradiction. Here $\langle\NC,z\rangle$ denotes the smallest Tannaka--Krein dual containing $\NC$ and $z$. For $s<6$ tensor $z\in\hom_{\mC}(0,s)$ with $6-s$ singletons and apply $R_{[s]}$. The tensor in degree six is non-crossing, and so
+\[
+        R_{[s]}(z\otimes\eta^{\otimes(6-s)})=N^{6-s}z\in\hom_{\NC}(0,s).
+\]
+Thus $k\geq7$.
+
+Choose $T\in\hom_{\mC}(0,k)\setminus\hom_{\NC}(0,k)$ and let $Q$ be the orthogonal projection of $H^k$ onto $\hom_{\NC}(0,k)$. Since $QT$ belongs to the smaller space, it also belongs to the larger one. Hence $T-QT$ lies in the larger space, is orthogonal to the smaller one, and is nonzero since $T\ne QT$. Put
+\begin{equation}\label{e:Ek}
+ E_k=\hom_{\mC}(0,k)\ominus\hom_{\NC}(0,k),\qquad
+ w=\frac{T-QT}{\|T-QT\|}\in E_k .
+\end{equation}
+The projection $Q$ is taken in the ambient Hilbert space. Once $QT$ has been chosen, only the vector space structure is needed for the subtraction. In the notation of \cite[\S4.3]{levels} the operation on $T$ for the chosen vector $QT$ is $-_{QT}$. In particular
+\[
+        \langle\NC,T\rangle=\langle\NC,T-QT\rangle
+                            =\langle\NC,w\rangle,
+\]
+since $QT$ is available in all three duals.
+
+\smallskip\noindent
+\emph{Comparison with reduction to the crossing part.}
+Write $\mathcal{CR}(k)=\mP(k)\setminus\NC(k)$. By Gromada and Weber \cite[Proposition~3.3]{gw}, the $\xi_p$ with at most $N$ blocks form a basis of $\hom_{\mP}(0,k)$. For $k\leq N$ this includes every partition, so
+\[
+  \operatorname{red}_{\mathcal{CR}}\Big(\sum_{p\in\mP(k)}t_p\xi_p\Big)
+       =\sum_{p\in\mathcal{CR}(k)}t_p\xi_p
+\]
+is the well-defined idempotent of \cite[Proposition~4.14]{levels}. It need not give the orthogonal difference in \eqref{e:Ek}. For example the crossing partition $p=\{\{1,3\},\{2,4\}\}$ is retained by this reduction, whereas
+\[
+        \langle\eta^{\otimes4},\xi_p\rangle
+        =\sum_{a,b=1}^N 1=N^2 .
+\]
+In particular $\xi_p$ has a nonzero orthogonal projection onto the non-crossing span.
+
+For $k>N$ the partition vectors are linearly dependent. Already at $k=N+1$ there is a vector
+\[
+   0\ne y=\sum_{p\in\NC(k)}a_p\xi_p
+         =\sum_{p\in\mathcal{CR}(k)}b_p\xi_p
+\]
+by \cite[Corollary~4.11]{levels}. Reduction of the first expression gives zero and reduction of the second gives $y$. Tensoring with singletons gives the same ambiguity in every higher degree. The vector $T-QT$ is determined by $T$ in every degree, independently of any partition expression. It need not be a linear combination of crossing-partition vectors alone.
+
+\smallskip\noindent
+\emph{Operations in lower degree.}
+
+The calculations below apply to any unit vector $w\in E_k$. Every operation in $\Op_{\mC}(k,\ell)$ with $\ell<k$ takes $w$ into $\hom_{\NC}(0,\ell)$, by the choice of $k$. If the operation is composition with $T\in\hom_{\NC}(k,\ell)$, then for every $v\in\hom_{\NC}(0,\ell)$,
+\[
+  \langle L_T(w),v\rangle=\langle w,T^*v\rangle=0
+           \qquad\text{as }T^*v\in\hom_{\NC}(0,k).
+\]
+Taking $v=Tw$ gives $Tw=0$. In particular $S_xw=0$ for all $x$ and $M_{x,x+1}w=0$ for $x<k$.
+
+By \eqref{e:rotation}, $T_r$ is unitary as a coordinate permutation and carries each of the two spaces in \eqref{e:Ek} onto itself. Hence $T_rE_k=E_k$, although $T_rw$ need not equal $w$. In particular the cyclic merge is available and gives
+\[
+ M_{k,1}=M_{1,2}\circ T_r\in\Op_{\mC}(k,k-1),\qquad
+ (M_{k,1}z)_{aI}=z_{aIa},\qquad M_{k,1}w=0 .
+\]
+For instance $(M_{4,1}z)_{abc}=z_{abca}$. Thus when a consecutive interval contains positions $k,1$ as neighbours, its coefficients also vanish on equality of those two indices. This is used below for intervals that cross from position $k$ to position $1$ and again in the change to two equal intervals in Proposition~\ref{p:even}.
+
+More generally, \eqref{e:bend} gives the following rule for applying minimality to a matrix.
+\begin{equation}\label{e:min}
+       a+b<k\quad\Longrightarrow\quad
+       \hom_{\mC}(a,b)=\hom_{\NC}(a,b).
+\end{equation}
+Call the intertwiners in $\hom_{\NC}(a,b)$ free intertwiners, referring to $S_N^+$.
+
+\subsection{The highest summand}\label{s:highest}
+Put $W_0=\C$, $P_0=1$. For $r\geq1$ define the subspace $W_r$ of the full tensor power $H^r$ and the projection $P_r$ by
+\begin{equation}\label{e:W}
+ W_r=\bigcap_{x=1}^{r}\ker S_x\ \cap\
+     \bigcap_{x=1}^{r-1}\ker M_{x,x+1},\qquad P_r=\text{orthogonal projection onto }W_r .
+\end{equation}
+The range of $P_r$ is specified by the cappings and merges. By contrast, the range of $Q$ in Section~\ref{s:first} is the fixed space for $S_N^+$ in degree $k$. The kernels in \eqref{e:W} are invariant for $S_N^+$, so their intersection is invariant. More explicitly, put
+\[
+ Z=\sum_{x=1}^r S_x^*S_x+\sum_{x=1}^{r-1}M_{x,x+1}^*M_{x,x+1}
+       \in\hom_{\NC}(r,r).
+\]
+Then $\ker Z=W_r$ and $P_r=\prod_{\lambda\in\sigma(Z)\setminus\{0\}}(1-Z/\lambda)$. Thus $P_r\in\hom_{\NC}(r,r)$ by composition and linearity. In general it is a linear combination of partition maps, as already seen from $P_1=1-\eta\eta^*/N$. For $T\in\hom_{\mC}(a,r)$ the operation $L_{P_r}$ gives $P_rT$. Similarly $R_{P_a}$ gives $TP_a$.
+
+The order of the $r$ points in \eqref{e:W} is that of a row of a partition. There is no $M_{r,1}$ in this definition. The space $W_r$ carries a representation and is in general not a fixed space. Reversing the row permutes the kernel conditions, and they all have real coefficients. Thus with $\Rr_r e_I=e_{\rev I}$,
+\[
+             \Rr_r P_r\Rr_r=P_r=\overline{P_r}.
+\]
+Cyclic rotation need not preserve $W_r$. For $a=e_1-e_2$ and $b=e_3-e_4$, $a\otimes b\otimes a$ belongs to $W_3$ since the supports of $a,b$ are disjoint. But $M_{2,3}(b\otimes a\otimes a)=b\otimes(e_1+e_2)\ne0$.
+
+To identify this representation, consider $p\in\NC(r,r)$. An input singleton makes $T_p$ factor through $S_x$. Two adjacent inputs in the same block make it factor through $M_{x,x+1}$. If a block contains two inputs, choose a pair in a common block with as few intervening inputs as possible. By non-crossing, any intervening inputs are partitioned amongst themselves. Thus either the pair is adjacent or there is an input singleton. In both cases $T_pP_r=0$. In every other surviving diagram each input must be connected to an output in a different block from every other input. There are just $r$ outputs, so the only possibility is the identity partition. Consequently
+\begin{equation}\label{e:corner}
+              P_r\hom_{\NC}(r,r)P_r=\C P_r.
+\end{equation}
+
+Banica's fusion rule \cite[Theorem~4.1]{fusion} labels the irreducibles by $v_0=1,v_1,v_2,\ldots$, with $u=1\oplus v_1$ and $v_1\otimes v_i\simeq v_{i-1}\oplus v_i\oplus v_{i+1}$ for $i\geq1$. Inductively $v_r$ occurs once in $u^{\otimes r}$ and does not occur in $u^{\otimes(r-1)}$. All maps in \eqref{e:W} have this latter tensor power as target, so each kills the copy of $v_r$. By \eqref{e:corner} there is no further summand in $W_r$. This identifies $W_r$ with $v_r$. Using the same notation for the representation and its space gives
+\begin{equation}\label{e:fusion}
+ \begin{gathered}
+ W_i\otimes W_j\simeq\bigoplus_{s=|i-j|}^{i+j}W_s,\qquad
+ \chi_{W_i}=d_i(\chi),\qquad d_i=\dim W_i=d_i(N),\\
+ d_0(x)=1,\qquad d_1(x)=x-1,\qquad
+ d_{i+1}(x)=(x-2)d_i(x)-d_{i-1}(x)\quad(i\geq1).
+ \end{gathered}
+\end{equation}
+Indeed $(\chi-1)\chi_{W_i}=\chi_{W_{i-1}}+\chi_{W_i}+\chi_{W_{i+1}}$. Applying the counit sends $\chi$ to $N$. The direct sums and the corresponding projections restrict to $\G$. Irreducibility on restriction needs a separate argument, for example \eqref{e:min} when $2i<k$.
+
+\subsection{Composition with the adjoint}\label{s:gram}
+Take $r$ consecutive positions in the cyclic order of $w$ and put $q=k-r$. By a power of the rotation in \eqref{e:rotation} move the chosen positions to the beginning. Continue to write $w$ for this unit vector in $E_k$. The right-side rotation in \eqref{e:bend} gives
+\[
+  T=T_{w,r}=\rot_R^q(w)\in\hom_{\mC}(q,r),
+        \qquad T_{I,J}=w(I,\rev J).
+\]
+Thus $T^*\in\hom_{\mC}(r,q)$ and the two compositions are
+\[
+    L_T(T^*)=TT^*\in\hom_{\mC}(r,r),\qquad
+    L_{T^*}(T)=T^*T\in\hom_{\mC}(q,q).
+\]
+For example, the $(I,I')$ entry of $TT^*$ is
+\[
+ \sum_{J\in[N]^q} w(I,\rev J)\overline{w(I',\rev J)}
+           =\sum_{J\in[N]^q}w(I,J)\overline{w(I',J)}.
+\]
+Write $\rho_r$ for this matrix. On rotating the other $q$ positions to the beginning the same construction gives $\rho_q^{\rm last}$, where
+\[
+     \rho_q^{\rm last}(J,J')=\sum_{I\in[N]^r} w(I,J)\overline{w(I,J')}.
+\]
+On the other hand
+\[
+   (T^*T)_{J,J'}=\sum_I\overline{w(I,\rev J)}w(I,\rev J')
+                  =\rho_q^{\rm last}(\rev J',\rev J).
+\]
+Since $\rho_q^{\rm last}$ is self-adjoint its transpose is its entrywise conjugate. Consequently
+\begin{equation}\label{e:gram}
+ TT^*=\rho_r,\qquad
+ T^*T=\Rr_q\,\overline{\rho_q^{\rm last}}\,\Rr_q,\qquad
+                  T=P_rTP_q .
+\end{equation}
+For the last equality apply the singleton cappings and internal merges of \eqref{e:W} to the output of $T$. For example, $(S_xT)_{I,J}=(S_xw)(I,\rev J)=0$ for $1\leq x\leq r$. The same calculation with $M_{x,x+1}$ gives zero for $x<r$. Thus $\im T\subseteq W_r$. For $T^*$ apply the same argument to $\overline{T_s}w=\vr(T^*)$, using the reflection in Section~\ref{s:ops}. Indeed the conjugate-linear isometry $\overline{T_s}$ preserves both fixed spaces defining $E_k$. Thus $\im T^*\subseteq W_q$. This proves $P_rT=T$ and $TP_q=T$.
+
+The two positive matrices in \eqref{e:gram} have the same nonzero eigenvalues with multiplicity. For $\lambda>0$, $T$ takes the $\lambda$-eigenspace of $T^*T$ to that of $TT^*$, with inverse $\lambda^{-1}T^*$ on these spaces. These eigenvalues are the squares of the nonzero singular values of $T$, cf.~\cite[\S1.1, (1.162)--(1.164)]{watrous}. In particular
+\[
+ \Tr(\rho_r^2)=\Tr\big((T^*T)^2\big)=\Tr\big((\rho_q^{\rm last})^2\big),\qquad
+ \Tr(\rho_r)=\|T\|_{\HS}^2=\sum_{I,J}|w(I,J)|^2=1 .
+\]
+
+If $2r<k$, then $TT^*$ is free by \eqref{e:min}. Since it is supported on $W_r$,
+\[
+           TT^*=P_rTT^*P_r\in P_r\hom_{\NC}(r,r)P_r=\C P_r.
+\]
+Taking the trace and using $\Tr P_r=d_r$ gives
+\begin{equation}\label{e:short}
+                         \rho_r=P_r/d_r .
+\end{equation}
+The same argument applies to $T^*T$ when $2q<k$, giving $T^*T=P_q/d_q$. Thus when $2q<k$ the longer interval satisfies $\Tr(\rho_r^2)=1/d_q$, although \eqref{e:min} cannot be applied to $TT^*$.
+
+Write $\Delta_r=\rho_r-P_r/d_r$ for the difference on the chosen interval. At $2r=k$ the conclusion is
+\begin{equation}\label{e:equal}
+                            \vr(\Delta_r)\in E_k.
+\end{equation}
+Indeed $\rot_R^{-r}$ takes $\Delta_r\in\hom_{\mC}(r,r)$ to $\hom_{\mC}(0,2r)$. Every vector of $\hom_{\NC}(0,2r)$ is $\vr(B)$ for some $B\in\hom_{\NC}(r,r)$. For such a $B$,
+\[
+ \langle\vr(B),\vr(\Delta_r)\rangle
+  =\Tr(B^*\Delta_r)=\Tr\big((P_rB^*P_r)\Delta_r\big)=0
+\]
+by \eqref{e:corner} and $\Tr\Delta_r=0$. In particular \eqref{e:equal} allows $\Delta_r$ to be nonzero.
+
+\subsection{Prescribing one or two boundary letters}\label{s:conditional}
+In \eqref{e:gram} each position occurs in just one of the two intervals. To keep an endpoint common to both, apply a merge after rotating the inputs of the Gram matrix back to the lower row. For two common endpoints take the first $i+2$ positions of $w$ in the order $a,I,b$. Thus $|I|=i$ and $w$ has indices $a,I,b,J$ with $|J|=k-i-2$. Apply
+\[
+ \begin{aligned}
+ \hom_{\mC}(i+2,i+2)
+   &\xrightarrow{\ \rot_R^{-(i+2)}\ }\hom_{\mC}(0,2i+4)
+    \xrightarrow{\ M_{i+2,i+3}\ }\hom_{\mC}(0,2i+3)
+    \xrightarrow{\ M_{2i+3,1}\ }\hom_{\mC}(0,2i+2)
+ \end{aligned}
+\]
+to $\rho_{i+2}$. The indices after the rotation and then after the two merges are
+\[
+ a,I,b,b',\rev I',a'
+ \ \longmapsto\ a,I,b,\rev I',a'
+ \ \longmapsto\ a,I,b,\rev I'.
+\]
+Here the first merge requires $b=b'$ and the cyclic merge requires $a=a'$. With just one common endpoint use $M_{2i+2,1}\rot_R^{-(i+1)}(\rho_{i+1})$, giving the order $a,I,\rev I'$. The two resulting fixed tensors have entries
+\begin{align*}
+ \rho_i^a(I,I')&=\rho_{i+1}(aI,aI')=\sum_J w(a,I,J)\overline{w(a,I',J)},\\
+ \rho_i^{ab}(I,I')&=\rho_{i+2}(aIb,aI'b)=\sum_J w(a,I,b,J)\overline{w(a,I',b,J)}.
+\end{align*}
+In the first sum $|J|=k-i-1$, in the second $|J|=k-i-2$. Taking the traces of these numerical blocks gives
+\[
+  \sum_a\Tr\rho_i^a=\Tr\rho_{i+1}=1,\qquad
+  \sum_{a,b}\Tr\rho_i^{ab}=\Tr\rho_{i+2}=1 .
+\]
+It is the collection of entries in the indicated order that is fixed. The individual blocks need not be intertwiners.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.85cm,y=.65cm,font=\small]
+\draw[rounded corners] (-1,-.28) rectangle (4.3,.28);
+\draw[rounded corners] (-1,-2.28) rectangle (4.3,-1.72);
+\node at (1.65,0) {$w(a,I,b,J)$};\node at (1.65,-2) {$\overline{w(a,I',b,J)}$};
+\draw (4.3,0) --(4.9,0) to[out=0,in=0] (4.9,-2)--(4.3,-2);
+\node[right] at (5.45,-1) {sum over $J$};
+\draw(-.58,-.28)--(-.58,-1.72);\fill(-.58,-1) circle(2pt);
+\draw(-.58,-1)--(-1.55,-1) node[left] {$a$};
+\draw(3.62,-.28)--(3.62,-1.72);\fill(3.62,-1) circle(2pt);
+\draw(3.62,-1)--(4.16,-1) node[right] {$b$};
+\draw[->] (.8,.28)--(.8,.88) node[above] {$I$};
+\draw[->] (.8,-2.28)--(.8,-2.88) node[below] {$I'$};
+\end{tikzpicture}
+\caption{The complementary letters $J$ are contracted. Each filled junction identifies two copies of a letter and retains their common value. The remaining tensor has cyclic order $a,I,b,\rev I'$.}\label{fig:gram}
+\end{figure}
+
+Let $Q_i^a$ be the orthogonal projection onto the vectors of $W_i$ whose coefficients vanish when the first letter is $a$. Let $B_i^{ab}$ impose in addition vanishing when the last letter is $b$. Put $Q_0^a=1$ and $B_0^{ab}=\one_{a\ne b}$. In the latter case the two endpoints are neighbours. The merge conditions on $w$ give
+\[
+ \rho_i^a=Q_i^a\rho_i^a Q_i^a,\qquad
+ \rho_i^{ab}=B_i^{ab}\rho_i^{ab} B_i^{ab}.
+\]
+On $H^{i+1}$ and $H^{i+2}$ respectively consider the projections
+\[
+ \mathcal Q_i=\sum_a e_ae_a^*\otimes Q_i^a,\qquad
+ \mathcal B_i=\sum_{a,b}e_ae_a^*\otimes B_i^{ab}\otimes e_be_b^* .
+\]
+Both are free intertwiners. Indeed, in \eqref{e:W} for $r=i+1$ omit $S_1$ to get the range of $\mathcal Q_i$. For $r=i+2$ omit $S_1$ and $S_{i+2}$ to get the range of $\mathcal B_i$. The argument using $Z$ applies in both cases. The individual coordinate projections $e_ae_a^*$ need not be intertwiners.
+
+\smallskip\noindent
+\emph{Compression of a non-crossing partition vector.}
+Suppose $z\in\hom_{\NC}(0,2i+2)$ and write $z^{ab}(I,I')=z(a,I,b,\rev I')$. Then
+\begin{equation}\label{e:compress}
+              B_i^{ab} z^{ab} B_i^{ab}=\beta B_i^{ab}
+                        \quad(a,b\in[N])
+\end{equation}
+for a scalar $\beta$ independent of $a,b$. The corresponding assertion for $z(a,I,\rev I')$ holds with $Q_i^a$.
+
+To see this take $z=\xi_p$. Regard $a,I,b$ and $a,I',b$ as the two paths from $a$ to $b$. An internal singleton makes the coefficient constant in that index and is killed by the projection, whose range lies in the kernel of the corresponding $S_x$. Neighbours in the same block give coefficients supported on equal indices, which are also killed, including at the endpoints. If a block meets one path twice, a pair with the fewest intervening positions on that path gives one of these two possibilities by non-crossing. Thus every internal point must join an internal point of the opposite path, in the unique non-crossing order. For $i>0$ these pairs separate the endpoints. The only surviving partition therefore has singleton endpoints and gives the identity matrix before compression. In particular it allows both $a=b$ and $a\ne b$. For $i=0$ the term joining the endpoints is killed by $B_0^{ab}$. In the one-endpoint case the same argument on $a,I$ and $a,I'$ leaves $a$ a singleton. Taking a linear combination proves \eqref{e:compress}, with the same coefficient for all the allowed choices of indices.
+
+\smallskip\noindent
+\emph{The first boundary condition.}
+Put $\ell_i=\Tr Q_i^a$, independent of $a$ by simultaneous relabelling. Write $\Pi_a$ and $\Pi'_b$ for the coordinate projections on $H^i$ prescribing first letter $a$ and last letter $b$, respectively. For $i\geq1$ let
+\[
+       c_i=\frac{N\ell_{i-1}}{d_i},\qquad
+       \gamma_i=\frac{d_{i-1}}{N\ell_{i-1}}.
+\]
+Writing $(P_i)_{ab}$ for the block with first row and column letters $a,b$, respectively, gives
+\begin{equation}\label{e:block}
+ (P_i)_{ab}=\delta_{ab} Q_{i-1}^a-\gamma_i Q_{i-1}^a Q_{i-1}^b,\qquad
+ Q_i^a=P_i-c_iP_i\Pi_aP_i .
+\end{equation}
+To prove the first identity write a vector as $\sum_a e_a\otimes z_a$. All conditions for $W_i$ except $S_1$ say precisely $z_a\in Q_{i-1}^a H^{i-1}$. On this direct sum the restriction $D$ of $S_1$ satisfies
+\[
+ D((z_a)_a)=\sum_a z_a,\qquad D^*y=(Q_{i-1}^a y)_a,\qquad
+ DD^*=\sum_a Q_{i-1}^a .
+\]
+At $i=1$ the last sum is $N$. Inductively, summing the second identity of \eqref{e:block} in degree $i-1$ and using $\sum_a\Pi_a=1$ gives $(N-c_{i-1})P_{i-1}$. The trace of $DD^*$ is $N\ell_{i-1}$, so $DD^*=\gamma_i^{-1}P_{i-1}$. Hence $D$ maps onto $W_{i-1}$, and the projection onto $\ker D$ on this direct sum is $1-\gamma_iD^*D$. Extending by zero gives the stated blocks and
+\begin{equation}\label{e:dimensions}
+ d_i=N\ell_{i-1}-d_{i-1},\qquad
+ (P_i)_{aa}=(1-\gamma_i)Q_{i-1}^a=Q_{i-1}^a/c_i .
+\end{equation}
+For the second identity consider the coordinate map $V_a:W_i\to H^{i-1}$ given by $(V_a z)(I)=z(a,I)$. For $z\in W_i$,
+\[
+ \langle V_a z,y\rangle=\langle z,e_a\otimes y\rangle
+      =\langle z,P_i(e_a\otimes y)\rangle .
+\]
+Thus $V_aV_a^*=(P_i)_{aa}=Q_{i-1}^a/c_i$ by \eqref{e:dimensions}. Since $Q_{i-1}^aV_a=V_a$, one has
+\[
+     (c_i V_a^*V_a)^2=c_i V_a^*Q_{i-1}^a V_a=c_i V_a^*V_a .
+\]
+This self-adjoint projection has kernel $\ker V_a$ in $W_i$. On $H^i$ its extension is $c_iP_i\Pi_aP_i$, proving the second identity in \eqref{e:block}. Its rank is $\ell_{i-1}$, so $\ell_i=d_i-\ell_{i-1}$. These inductions start with $\ell_0=1$, and $d_i>d_{i-1}\geq\ell_{i-1}$ by \eqref{e:fusion} for $N\geq6$.
+
+Write $\ell_i(x)$ for the polynomials with initial values $1,x-2$ and the same recurrence as $d_i(x)$. The identities
+\begin{equation}\label{e:polys}
+ d_i(x)=\ell_i(x)+\ell_{i-1}(x),\qquad
+ d_{i+1}(x)+d_i(x)=x\ell_i(x)
+\end{equation}
+follow from the recurrence, taking $\ell_{-1}(x)=0$. In particular $\ell_i=\ell_i(N)$.
+
+\smallskip\noindent
+\emph{The second boundary condition.}
+For $i\geq1$ the formula is
+\begin{equation}\label{e:twoblock}
+                 B_i^{ab}=Q_i^a-(d_i/\ell_i)Q_i^a\Pi'_b Q_i^a.
+\end{equation}
+To calculate the last diagonal block of $Q_i^a$, apply $\vr$ to $\mathcal Q_i$ and merge both endpoints just as in Figure~\ref{fig:gram}. This time the resulting tensor is in $\hom_{\NC}(0,2i)$. For $|I|=|I'|=i-1$, its block $Q_i^a(Ib,I'b)$ already satisfies both boundary conditions. Hence by \eqref{e:compress}
+\begin{equation}\label{e:last}
+            Q_i^a(Ib,I'b)=\beta_i B_{i-1}^{ab}(I,I').
+\end{equation}
+In particular $\beta_i>0$ since summing the traces over $b$ gives $\ell_i>0$. Evaluation at the last letter therefore has rank $D_{i-1}(a,b)$, where $D_i(a,b)=\Tr B_i^{ab}$. Taking its kernel gives
+\[
+ D_0(a,b)=\one_{a\ne b},\qquad D_i(a,b)=\ell_i-D_{i-1}(a,b).
+\]
+For example $D_1(a,a)=N-2$ and $D_1(a,b)=N-3$ for $a\ne b$. Summing gives $\sum_b D_0(a,b)=N-1=d_1$ and inductively
+\[
+ \sum_bD_i(a,b)=N\ell_i-d_i=d_{i+1}.
+\]
+Consequently $\ell_i=\beta_i d_i$ in \eqref{e:last}. In fact, for $V:Q_i^aH^i\to H^{i-1}$ given by $(Vz)(I)=z(Ib)$, \eqref{e:last} now reads $VV^*=(\ell_i/d_i)B_{i-1}^{ab}$. The projection onto $\ker V$ in $Q_i^aH^i$ is $1-(d_i/\ell_i)V^*V$. Extending it by zero to $H^i$ gives \eqref{e:twoblock}.
+
+Finally, when the indicated total degree is less than $k$, the tensor of Gram matrices is non-crossing by minimality. It is already supported on the prescribed subspaces. Applying \eqref{e:compress} and using total trace one gives
+\begin{equation}\label{e:conditional}
+ \rho_i^a=\frac{Q_i^a}{N\ell_i}\quad(2i+1<k),\qquad
+ \rho_i^{ab}=\frac{B_i^{ab}}{N d_{i+1}}\quad(2i+2<k).
+\end{equation}
+The two denominators are $\sum_a\Tr Q_i^a$ and $\sum_{a,b}\Tr B_i^{ab}$, respectively. If the single endpoint follows the string, the projection is $\Rr_i Q_i^a\Rr_i$. Likewise $\Rr_i B_i^{ab}\Rr_i=B_i^{ba}$.
+
+\section{Complementary intervals and their free summands}\label{s:intervals}
+\subsection{The action of a transposition}\label{s:transposition}
+Let $\tau\in S_N$ be a transposition, and let $P_\tau\in M_N(\C)$ be its permutation matrix, $P_\tau e_i=e_{\tau(i)}$. For example, for the partition $p$ of $[2]$ into two singletons,
+\[
+  (P_\tau\otimes P_\tau)\xi_p
+    =\sum_{i,j}e_{\tau(i)}\otimes e_{\tau(j)}
+    =\sum_{i,j}e_i\otimes e_j=\xi_p .
+\]
+Simultaneous relabelling preserves the equalities defining every partition vector. In particular $P_\tau^{\otimes k}w=w$ by \eqref{e:hom}. Compare the flip $e_i\otimes e_j\mapsto e_j\otimes e_i$, which exchanges two positions. Here $P_\tau$ acts on the labels, by evaluating $u$ at the classical point $\tau$. If $\sigma$ is a transposition meeting $\tau$ in one point, then $P_\sigma P_\tau\ne P_\tau P_\sigma$. Thus $P_\tau\notin\hom_{\mP}(1,1)$, so also $P_\tau\notin\hom_{\mC}(1,1)$. Applying $P_\tau$ to just some of the factors is a numerical operation. For example, $(P_\tau\otimes1)M^*\eta(1)=\sum_i e_{\tau(i)}\otimes e_i$ is not even fixed by $P_\sigma\otimes P_\sigma$.
+
+Put $m=\lfloor k/2\rfloor$, $j=m+1$ and $b=k-j$. Arrange the chosen $j$ consecutive positions first. Since $P_\tau^2=1$,
+\[
+ (P_\tau^{\otimes j}\otimes1)w
+ =(1\otimes P_\tau^{\otimes b})P_\tau^{\otimes k}w
+ =(1\otimes P_\tau^{\otimes b})w .
+\]
+Taking the inner product with $w$ transfers the calculation to the shorter interval. Put
+\[
+           F_i(x)=d_i(x)/d_i,\qquad L_i(x)=\ell_i(x)/\ell_i.
+\]
+For the free irreducible $v_i$ on $W_i$, $F_i(\chi)$ is the normalised character. The same polynomials appear in the work of Brannan on quantum automorphism groups and of Freslon on random walks. The polynomial denoted here by $d_i(x)$ is $\Pi_i(x)$ in \cite[(4.1) and Proposition~4.7]{brannan} for the uniform trace on $\C^N$, and $v_i(x)$ in \cite[(4) and the paragraph following it]{frescut}. Indeed, if $U^{\rm Ch}_0(t)=1$, $U^{\rm Ch}_1(t)=t$ and $U^{\rm Ch}_{n+1}(t)=tU^{\rm Ch}_n(t)-U^{\rm Ch}_{n-1}(t)$, then
+\[
+ \ell_i(x)=U^{\rm Ch}_i(x-2),\qquad
+ d_i(x)=U^{\rm Ch}_{2i}(\sqrt{x}).
+\]
+For the second identity, applying the recurrence twice gives $U^{\rm Ch}_{2i+2}(t)=(t^2-2)U^{\rm Ch}_{2i}(t)-U^{\rm Ch}_{2i-2}(t)$ for $i\geq1$. For $4<t_0<5$ and $t_0\leq x<N$, Brannan uses $F_i(x)$ as the eigenvalues of central multipliers and bounds them above by a constant depending on $t_0$ times $(x/N)^i$ \cite[(4.3)--(4.4)]{brannan}.
+
+As $\tau$ fixes $N-2$ indices, $\ev_\tau(\chi)=N-2$. On $\Cu(S_N^+)$ consider both evaluation at $\tau$ and the central state $\varphi_{\rm tr}$ of the quantum random transposition walk \cite[\S4.1, before Theorem~4.4]{frescut}, \cite[\S4.2]{ftw}, \cite[Example~6.5]{analysis}. They agree on the algebra generated by $\chi$, where both are evaluation at $N-2$. In particular
+\[
+ \frac{\ev_\tau(\chi_{W_i})}{d_i}
+ =F_i(N-2)=\frac{\varphi_{\rm tr}(\chi_{W_i})}{d_i}.
+\]
+On matrix coefficients, centrality gives $(\id\otimes\varphi_{\rm tr})(v_i)=F_i(N-2)\id_{W_i}$. For example, the scalar on $W_1$ is $(N-3)/(N-1)$. For $\tau=(c\,d)$, $(\id\otimes\ev_\tau)(v_1)$ sends $e_c-e_d$ to its negative. The calculation here uses $\ev_\tau$, which factors through $\Cu(\G)$ by the inclusion $S_N\leq\G$.
+
+Evaluating the character identity in \eqref{e:fusion} gives $\Tr(P_\tau^{\otimes i}P_i)=d_i(N-2)$. Thus
+\begin{align*}
+ \Tr(P_\tau^{\otimes j}\rho_j)
+ &=\langle w,(P_\tau^{\otimes j}\otimes 1)w\rangle
+   =\Tr(P_\tau^{\otimes b}\rho_b^{\rm last})\\
+ &=\Tr(P_\tau^{\otimes b}P_b)/d_b=F_b(N-2),
+\end{align*}
+where $2b<k$. For the longer interval $2j>k$, so instead compare $\rho_j$ with $P_j/d_j$. The two identities needed are
+\begin{equation}\label{e:basic}
+ \Tr(P_\tau^{\otimes j}\Delta_j)=F_b(N-2)-F_j(N-2),
+ \qquad \|\Delta_j\|_{\HS}^2=d_b^{-1}-d_j^{-1}.
+\end{equation}
+For the second apply \eqref{e:gram} with $T=T_{w,j}$. Since $2b<k$, $T^*T=P_b/d_b$, whereas $TT^*=\rho_j$. It follows that
+\[
+  \Tr(\rho_j^2)=\Tr((T^*T)^2)=\Tr(P_b)/d_b^2=1/d_b.
+\]
+Using $\Delta_j^*=\Delta_j$ and $\rho_jP_j=\rho_j$ gives
+\[
+ \|\Delta_j\|_{\HS}^2=\Tr(\Delta_j^2)=\Tr(\rho_j^2)-\frac2{d_j}\Tr(\rho_j P_j)
+                  +\frac1{d_j^2}\Tr P_j
+                =\frac1{d_b}-\frac1{d_j}.
+\]
+
+\subsection{Changing the input interval}\label{s:change}
+The matrix $\Delta_j$ belongs to $\hom_{\mC}(j,j)$. To apply \eqref{e:min} to a squared modulus, choose a shorter input. Put $t=\lfloor(k-1)/4\rfloor$ and write $I=AB$, $I'=A'B'$, where $|A|=|A'|=t$. The tensor $\vr(\Delta_j)$ has cyclic order
+\[
+             A,B,\rev B',\rev A'.
+\]
+With $r$ the cycle on these $2j$ positions, the operations used in Figure~\ref{fig:interval} are
+\[
+ \hom_{\mC}(j,j)\xrightarrow{\ \rot_R^{-j}\ }\hom_{\mC}(0,2j)
+ \xrightarrow{\ T_r^{-t}\ }\hom_{\mC}(0,2j)
+ \xrightarrow{\ \rot_R^{2t}\ }\hom_{\mC}(2t,2j-2t).
+\]
+The middle operation starts the word at $B$. The last one reverses the order of the last $2t$ indices $\rev A',A$ as it moves them to the input. Calling the resulting intertwiner $T$ gives
+\begin{equation}\label{e:rearrange}
+ T\in\hom_{\mC}(2t,2j-2t),\qquad
+ T(B\,\rev B',\rev A\,A')=\Delta_j(AB,A'B').
+\end{equation}
+In particular $\|T\|_{\HS}=\|\Delta_j\|_{\HS}$. Since $\Delta_j=P_j\Delta_j P_j$, the map is supported on $W_t\otimes W_t$ at the input and $W_{j-t}\otimes W_{j-t}$ at the output, by the internal conditions in \eqref{e:W}.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=.72cm,font=\small,>=Stealth]
+\foreach \x/\lab in {0/1,1.3/t,2.4/{t+1},3.7/j}{
+ \fill (\x,0) circle(1.5pt) node[above=2pt] {$i_{\lab}$};
+ \fill (\x,-1.7) circle(1.5pt) node[below=2pt] {$i'_{\lab}$};}
+\foreach \x in {.65,3.05}{\node at (\x,0) {$\cdots$};\node at (\x,-1.7) {$\cdots$};}
+\draw[->](-.22,1.08)--(3.92,1.08);\draw[<-](-.22,-2.81)--(3.92,-2.81);
+\draw[densely dashed,rounded corners](-.4,.87) rectangle (1.72,-2.57);
+\node at (.65,-.48) {$A$};\node at (.65,-1.19) {$\rev A'$};
+\node at (3.05,-.48) {$B$};\node at (3.05,-1.19) {$\rev B'$};
+\draw[->](4.35,-.85)--(5.85,-.85) node[midway,above] {$\rot_R^{2t}$};
+\draw[rounded corners](6.30,-1.22) rectangle (9.9,-.48);
+\node at (8.1,-.85) {$T$};
+\draw (7.12,-1.22)--(7.12,-1.98) node[below] {$B$};
+\draw (9.08,-1.22)--(9.08,-1.98) node[below] {$\rev B'$};
+\draw (7.12,-.48)--(7.12,.28) node[above] {$\rev A$};
+\draw (9.08,-.48)--(9.08,.28) node[above] {$A'$};
+\end{tikzpicture}
+\caption{Read from $B$ around the two rows. The dashed interval $\rev A',A$ has $2t$ positions. Its reversal $\rev A,A'$ is the upper row of the intertwiner in \eqref{e:rearrange}.}\label{fig:interval}
+\end{figure}
+
+Consider the restriction of the semi-circle capping at the middle of the input,
+\[
+ A_t=S_{t,t+1}\big|_{W_t\otimes W_t}:
+ W_t\otimes W_t\longrightarrow W_{t-1}\otimes W_{t-1}.
+\]
+To show that $A_t$ is onto, first consider the partial trace of $P_t$ over its last index. It is the free intertwiner
+\[
+  (\id_{H^{t-1}}\otimes b_1^*)(P_t\otimes\id_H)
+                      (\id_{H^{t-1}}\otimes b_1).
+\]
+For the first index tensor with the pair on the left. Either partial trace is supported on $W_{t-1}$ by \eqref{e:W}, so \eqref{e:corner} and the trace give
+\begin{equation}\label{e:pt}
+                 \Tr_{\rm end}(P_t)=(d_t/d_{t-1})P_{t-1}.
+\end{equation}
+For $y$ in the target let $V$ insert $\sum_a e_a\otimes e_a$ between its two strings. Then $A_t^* y=PQVy$, with $P=P_t\otimes1$, $Q=1\otimes P_t$. The projections commute, so $(1-P)(1-Q)\geq0$. Using \eqref{e:pt} twice gives
+\begin{equation}\label{e:cap}
+ \|A_t^*y\|^2
+ \geq\langle Vy,(P+Q-1)Vy\rangle
+ =(2d_t/d_{t-1}-N)\|y\|^2 .
+\end{equation}
+Here $d_1/d_0=N-1$, and $d_t/d_{t-1}=N-2-d_{t-2}/d_{t-1}>N-3\geq N/2$ for $t\geq2$, by induction. Hence $A_t^*$ is injective. By \eqref{e:fusion} the domain of $A_t$ contains $W_0,\ldots,W_{2t}$ once each, and its target contains precisely $W_0,\ldots,W_{2t-2}$ once each. On each common irreducible the map is therefore an isomorphism.
+
+In \eqref{e:rearrange} the middle two input indices are the first letters of $A$ and $A'$. Contracting them amounts to forming $TA_t^*$ on the smaller input. On the original matrix this gives, by \eqref{e:pt},
+\[
+ \sum_a \Delta_j(aI,aI')=\rho_{j-1}(I,I')-\frac1{d_j}\frac{d_j}{d_{j-1}}P_{j-1}(I,I')
+                         =\Delta_{j-1}(I,I').
+\]
+If $k=2m+1$, this vanishes by \eqref{e:short}. Thus $T$ vanishes on all common summands. If $k=2m$, then $\vr(\Delta_{j-1})\in E_k$ by \eqref{e:equal}. Its $2t-2$ remaining input positions lie in $W_{2t-2}$ by \eqref{e:W}, so $T$ vanishes on the summands of index less than $2t-2$. This includes the case $t=1$, where there is no such summand.
+
+Put $g=2j-k$, $h=2t-g$. In either case only the input summands $W_s$ with $s\geq h$ can contribute. As $4t<k$, \eqref{e:min} gives $T^*T\in\hom_{\NC}(2t,2t)$. By multiplicity one on $W_t\otimes W_t$, $T^*T$ acts by a scalar $\alpha_s\geq0$ on each such $W_s$. Consequently
+\[
+  \|T\|_{\op}^2=\max_s\alpha_s
+       \leq\frac1{d_h}\sum_{s=h}^{2t}d_s\alpha_s
+       =\|\Delta_j\|_{\HS}^2/d_h .
+\]
+To see how this bounds the first expression in \eqref{e:basic}, write the trace as
+\[
+ \sum_{A,A',B,B'} T(B\,\rev B',\rev A\,A')\,
+       P_\tau^{\otimes t}(A',A)\,P_\tau^{\otimes(j-t)}(B',B).
+\]
+The two numerical lists can be projected onto the input and output supports of \eqref{e:rearrange}. In either length $i=t,j-t$, this replaces $P_\tau^{\otimes i}$ by $P_iP_\tau^{\otimes i}P_i$, up to reversal and transpose. Its squared Hilbert--Schmidt norm is $d_i$ since $P_\tau^{\otimes i}$ acts unitarily on $W_i$. Cauchy--Schwarz and \eqref{e:basic} give
+\begin{equation}\label{e:coarseinitial}
+ [F_b(N-2)-F_j(N-2)]^2
+ \leq \frac{d_t d_{j-t}}{d_{2t-g}}\,(d_b^{-1}-d_j^{-1}).
+\end{equation}
+This bounds the ranges requiring individual comparisons in Section~\ref{s:seven}.
+
+\subsection{One shared index in even degree}\label{s:one}
+For the sharper estimates, the two intervals in the new presentation will have lengths $m-1,m+2$ when $k=2m$, and $m,m+2$ when $k=2m+1$. The smaller length $q$ then satisfies $2q<k$ in either case.
+
+First take $k=2m$. In the order $a,I,J$ with $|I|=m$, $|J|=m-1$, put
+\[
+ \mathsf H_a=\rho_m^a-\frac{Q_m^a}{N\ell_m},\qquad
+ \mathsf H(a,I,\rev I')=\mathsf H_a(I,I').
+\]
+In terms of the operations of Section~\ref{s:ops},
+\[
+ \mathsf H=M_{2m+2,1}\rot_R^{-(m+1)}
+       \left(\rho_{m+1}-\frac{\mathcal Q_m}{N\ell_m}\right)
+            \in\hom_{\mC}(0,2m+1).
+\]
+To compute its squared norm, take the following entries of $T_{w,m+1}=\rot_R^{m-1}(w)$.
+\[
+ X_a(I,J)=[T_{w,m+1}]_{aI,\rev J}=w(a,I,J),\qquad \rho_m^a=X_aX_a^* .
+\]
+The entries of $X_a^*X_a$ are $\sum_I\overline{w(a,I,J)}w(a,I,J')$. Rotate the fixed tensor to the order $J,a,I$. Thus $X_a^*X_a$ is the transpose of the Gram matrix on $J$ with $a$ following it. This latter matrix is $\Rr_{m-1}Q_{m-1}^a\Rr_{m-1}/(N\ell_{m-1})$ by \eqref{e:conditional}, since $2(m-1)+1<k$. The transpose leaves this real symmetric matrix unchanged. Hence
+\begin{align*}
+ \sum_a\Tr((\rho_m^a)^2)
+ &=\sum_a\Tr((X_a^*X_a)^2)
+   =\frac{\sum_a\Tr Q_{m-1}^a}{(N\ell_{m-1})^2}=\frac1{N\ell_{m-1}},\\
+ C:=\|\mathsf H\|_{\HS}^2
+ &=\sum_a\Tr(\mathsf H_a^2)=\frac1{N\ell_{m-1}}-\frac1{N\ell_m}.
+\end{align*}
+The second equality on the last line uses $\rho_m^a Q_m^a=\rho_m^a$ and $\sum_a\Tr\rho_m^a=1$.
+
+The semi-circle capping at one end and singleton capping at the other give
+\begin{equation}\label{e:Hends}
+   \sum_c\mathsf H_a(Ic,I'c)=0,\qquad
+   \sum_a\mathsf H_a=\Delta_m,\qquad \vr(\Delta_m)\in E_k .
+\end{equation}
+For the semi-circle capping in the first identity, summing over $c$ leaves $\rho_{m-1}^a$ in the first term. In the reference term \eqref{e:last} gives
+\[
+ \sum_c Q_m^a(Ic,I'c)=\frac{\ell_m}{d_m}\sum_c B_{m-1}^{ac}(I,I')
+   =\frac{\ell_m}{\ell_{m-1}}Q_{m-1}^a(I,I').
+\]
+Indeed $\sum_c B_{m-1}^{ac}=(N-d_{m-1}/\ell_{m-1})Q_{m-1}^a$ by \eqref{e:twoblock}. The normalised terms therefore agree by \eqref{e:conditional}. For the singleton capping at $a$ use $\sum_a Q_m^a=(N-c_m)P_m$ of trace $N\ell_m$, and apply \eqref{e:equal}.
+
+Write $I=AB$ and $I'=A'B'$ with $|A|=|A'|=v$, $|B|=|B'|=u_0$. The two intervals are $\rev A',a,A$ and $B,\rev B'$. Choose their lengths as follows.
+\[
+ \begin{array}{c|cc|cc|c}
+ &v&u_0&2v+1&2u_0&\text{input}\\ \hline
+ m\ \text{even}&m/2-1&m/2+1&m-1&m+2&\rev A',a,A\\
+ m\ \text{odd}&(m+1)/2&(m-1)/2&m+2&m-1&B,\rev B'
+ \end{array}
+\]
+As in \eqref{e:rearrange}, rotate to place the input last and apply $\rot_R^{m-1}$. In particular the interval with the shared index is the input only when $m$ is even.
+
+\subsection{Odd degree}\label{s:two}
+Let $k=2m+1$. If $m$ is even use $\Delta_{m+1}$ and \eqref{e:rearrange} with $t=m/2$. The semi-circle capping in the middle of either interval gives $\Delta_m=0$, since it takes the partial trace at the corresponding end of the original matrix.
+
+If $m$ is odd, use both endpoints in Figure~\ref{fig:gram}, with $|I|=m$, $|J|=m-1$. Put
+\[
+ \mathsf K_{ab}=\rho_m^{ab}-\frac{B_m^{ab}}{N d_{m+1}},\qquad
+ \mathsf K(a,I,b,\rev I')=\mathsf K_{ab}(I,I').
+\]
+Indeed
+\[
+ \mathsf K=M_{2m+3,1}M_{m+2,m+3}\rot_R^{-(m+2)}
+      \left(\rho_{m+2}-\frac{\mathcal B_m}{N d_{m+1}}\right)
+       \in\hom_{\mC}(0,2m+2).
+\]
+At fixed $a,b$ put $X_{ab}(I,J)=[\rot_R^{m-1}(w)]_{aIb,\rev J}$. Then $\rho_m^{ab}=X_{ab}X_{ab}^*$. To compute $X_{ab}^*X_{ab}$ rotate to $b,J,a,I$. For the complementary interval the degree in \eqref{e:conditional} is $2(m-1)+2=2m<k$. At fixed $a,b$ the other Gram matrix is therefore the transpose of $B_{m-1}^{ba}/(N d_m)$. As in Section~\ref{s:one},
+\[
+ \sum_{a,b}\Tr((\rho_m^{ab})^2)=
+ \frac{\sum_{a,b}\Tr B_{m-1}^{ba}}{(Nd_m)^2}=\frac1{Nd_m},\qquad
+ \|\mathsf K\|_{\HS}^2=\frac1N(d_m^{-1}-d_{m+1}^{-1}).
+\]
+Apply the singleton capping at $b$. The resulting blocks $Y_a=\sum_b\mathsf K_{ab}$ satisfy $Q_m^aY_a Q_m^a=Y_a$ and $\sum_a\Tr Y_a=1-1=0$. For any non-crossing tensor $z$ in the remaining $2m+1=k$ positions, \eqref{e:compress} with one endpoint gives
+\[
+     \sum_a\Tr((z^a)^*Y_a)
+       =\overline\beta\sum_a\Tr Y_a=0 .
+\]
+The resulting tensor therefore belongs to $E_k$. The same applies on capping $a$ first, by reading the paths from $b$. Capping both gives zero by Section~\ref{s:first}. Take $I=AB$, $I'=A'B'$ where $|A|=|A'|=(m-1)/2$. The interval $\rev A',a,A$ has length $m$ and the interval $B,b,\rev B'$ has length $m+2$. Again the shorter interval is the input.
+
+\subsection{The two permitted irreducible summands}\label{s:labels}
+Consider the intervals just specified for $\mathsf H$, $\Delta_{m+1}$ in odd degree with $m$ even, and $\mathsf K$. In length $2i$ each half is supported on $W_i$, and by the preceding calculations $A_i$ kills the interval. Its kernel is precisely the sum of the copies of $W_{2i-1}$ and $W_{2i}$ by \eqref{e:cap} and multiplicity one.
+
+In length $2i+1$ there is a shared letter. Write the indices as $\rev A',a,A$ with both strings of length $i$. Use the coordinates $(A',A)$ on the two paths starting at $a$. The conditions within these paths give the space
+\[
+ \mathcal H_i=\bigoplus_a \left(Q_i^a H^i\otimes Q_i^a H^i\right).
+\]
+The component at $a$ of $z\in\mathcal H_i$ has $(A',A)$ entry $z(\rev A',a,A)$. In tensor order $\rev A',a,A$ the space $\mathcal H_i$ is the joint kernel in \eqref{e:W} with just $S_{i+1}$ omitted. Let $S:\mathcal H_i\to H^{2i}$ be the restriction of $S_{i+1}$. Thus $\ker S=W_{2i+1}$.
+
+To see which part of $\mathcal H_i$ occurs, let $y=\mathsf H$ or $\mathsf K$ and rotate the interval under consideration to the beginning. Write $q$ for the number of remaining positions. Every column $z_J$ of $\rot_R^q(y)$ has entries $y(\rev A',a,A,\rev J)$ and belongs to $\mathcal H_i$ by the conditions on the two paths. By \eqref{e:Hends} and the calculation for $\mathsf K$ the singleton capping of $y$ at the shared index belongs to $E_k$. The $J$th column after capping is $Sz_J$. By \eqref{e:gram} it belongs to $W_{2i}$.
+
+In the same path coordinates $SS^*=\sum_a Q_i^a\otimes Q_i^a$. Put $D_a=P_i\Pi_aP_i$. Expanding \eqref{e:block} and using $\sum_a D_a=P_i$ gives
+\[
+ SS^*=(N-2c_i)P_i\otimes P_i+c_i^2\sum_a D_a\otimes D_a.
+\]
+The last sum kills $W_{2i}$. Indeed the first $P_i$ on each path fixes the input and $\Pi_a\otimes\Pi_a$ selects equal middle indices. Thus
+\begin{equation}\label{e:Slambda}
+ SS^*|_{W_{2i}}=\lambda_i\,1,\qquad \lambda_i=N-2c_i .
+\end{equation}
+From \eqref{e:polys} and $\ell_j/\ell_{j-1}>N-3$ for $j\geq1$ by induction,
+\[
+ 0<\gamma_i=\frac{d_{i-1}}{N\ell_{i-1}}
+       \leq\frac{1+1/(N-3)}N\leq\frac29,\qquad
+ c_i=(1-\gamma_i)^{-1}\leq9/7.
+\]
+In particular $\lambda_i>0$. For $Sz\in W_{2i}$ the decomposition
+\[
+ z=(z-\lambda_i^{-1}S^*Sz)+\lambda_i^{-1}S^*Sz
+\]
+is orthogonal, with the first term in $\ker S$ and the second in the isometric image of $W_{2i}$ under $S^*/\sqrt{\lambda_i}$. These are the two allowed summands in odd length.
+
+An explicit isometry onto the lower summand in length $2i$ is needed as well. Put
+\[
+ J=(P_i\otimes P_i)M_{i,i+1}^*\big|_{W_{2i-1}} .
+\]
+Thus $J$ duplicates the middle letter and projects both halves. For $z\in W_{2i-1}$ put $z_a(A',A)=z(\rev A',a,A)$, where $|A|=|A'|=i-1$. The conditions within each string and the merges with $a$ give $(Q_{i-1}^a\otimes Q_{i-1}^a)z_a=z_a$. Using \eqref{e:block} at the two middle positions,
+\begin{equation}\label{e:Jkappa}
+ \begin{aligned}
+ \|Jz\|^2&=\sum_{a,b}\big\langle z_b,((P_i)_{ba}\otimes(P_i)_{ba})z_a\big\rangle\\
+ &=(1-2\gamma_i)\sum_a\|z_a\|^2+\gamma_i^2\Big\|\sum_a z_a\Big\|^2
+ =\kappa_i\|z\|^2,\qquad \kappa_i=1-2\gamma_i>0.
+ \end{aligned}
+\end{equation}
+Indeed, writing $Q_a=Q_{i-1}^a$, the terms containing $\delta_{ab}$ reduce to $(1-2\gamma_i)\|z_a\|^2$. The remaining inner product is $\langle z_b,(Q_b Q_a\otimes Q_b Q_a)z_a\rangle=\langle z_b,z_a\rangle$, and $\sum_a z_a=0$ by the middle singleton capping. By multiplicity one $J/\sqrt{\kappa_i}$ maps onto the copy of $W_{2i-1}$.
+
+Finally let $T$ denote the intertwiner obtained from one of the three tensors by the indicated rotation. For either interval, if its length is $s$, the two permitted summands have indices $s-1,s$. Let $\iota$ and $\iota^\prime$ be the lower isometries on the input and target. Form $(\iota^\prime)^*T\iota$. The resulting map between lower summands has the following indices.
+\[
+ \begin{array}{c|cc|c}
+ k&\text{lower input}&\text{lower target}&\text{sum}\\ \hline
+ 2m&m-2&m+1&2m-1\\
+ 2m+1&m-1&m+1&2m
+ \end{array}
+\]
+Extending by zero using the corresponding free projections gives an intertwiner in total degree $k-1$. By \eqref{e:min} it is free and hence zero, since the two irreducibles are inequivalent. Thus the lower input maps into the upper target.
+
+On the other hand $T^*T$ has total degree $2(m-1)<2m$ or $2m<2m+1$. It is free and supported on the two input summands, each occurring once in the indicated subspace. By Schur's lemma it acts there by two scalars. The images of the two input summands are therefore orthogonal, and taking the trace on each gives
+\begin{equation}\label{e:scalar}
+        \|T|_{W_s}\|_{\op}=\|T|_{W_s}\|_{\HS}/\sqrt{d_s}.
+\end{equation}
+Here $s$ denotes the index of the particular irreducible summand.
+
+\section{Traces at values of the fundamental character}\label{s:ordered}
+At a classical point $\tau$, evaluation sends $u$ to $P_\tau$ and $\chi$ to the number of fixed points of $\tau$. For $N=6$ a transposition gives only $4$. To use other values of $\chi$, first calculate with the entries of $u$ in their given order.
+
+Let $\pi:\Cu(\G)\to B(\mathcal K)$ be a unital $*$-representation and $\zeta\in\mathcal K$ a unit vector such that $\pi(\chi)\zeta=x\zeta$. Here $0\leq x\leq N$ since $\chi$ is a sum of $N$ projections. Any point $x$ of the spectrum of $\chi$ admits such a realisation. Indeed evaluation at $x$ on $C^*(1,\chi)$ extends to a state $\varphi$ of $\Cu(\G)$. In the GNS representation,
+\[
+ \|(\pi(\chi)-x)\zeta\|^2=\varphi((\chi-x)^2)=0.
+\]
+One can equally well begin with the reduced algebra and compose its representation with the quotient map. Suppress $\pi$ and put $p_a=u_{aa}$. For a numerical matrix $D$ write
+\[
+  \Tr(U_iD)=\sum_{I,J\in[N]^i} U_i(I,J)D(J,I)\quad\text{in } B(\mathcal K).
+\]
+For a matrix $A$ over $B(\mathcal K)$ of the same size,
+\[
+ \Tr(DA)=\sum_{I,J}D(I,J)A(J,I)
+        =\sum_{J,I}A(J,I)D(I,J)=\Tr(AD)
+\]
+because the entries of $D$ are scalars. This use of $\Tr$ does not permit a cyclic permutation of the factors in a product of operator entries.
+
+\subsection{Transferring the action to the complementary positions}
+For a consecutive string $X$ of positions write $U(X)$ for $U_{|X|}$ acting there and as the identity on the other numerical factors. Write $u(a)$ for the single factor at a position with output index $a$. All these matrices act on the \emph{same} $\mathcal K$ as well as on the indicated tensor factors. Thus, for example, the $(IL,JM)$ entry of $U(X)U(Y)$ is $U_b(I,J)U_j(L,M)$ for consecutive $X,Y$ of lengths $b,j$. Take $j=m+1$, $b=k-j$ as in Section~\ref{s:intervals}. Apply $T_{r^n}\in\Op_{\mC}(k)$ to arrange the positions in the order $X,Y$ and still denote the resulting fixed vector by $w$. Regard $w$ as the map $\mathcal K\to H^k\otimes\mathcal K$, $\xi\mapsto w\otimes\xi$. The fixed vector relation and unitarity give
+\[
+ U(X)U(Y)w=w,\qquad U(Y)w=U(X)^*w .
+\]
+Write $\rho_b$ and $\rho_j$ for the Gram matrices in \eqref{e:gram} with $X$ and $Y$, respectively, placed first. For example, rotating $X$ to the end and applying $\rot_R^b$ gives the intertwiner with entries $w(I,L)$ in row $L$, column $\rev I$. Composing with its adjoint gives $\rho_j$. Hence
+\begin{align*}
+ w^*U(Y)w
+ &=\sum_{L,M}U_j(L,M)\sum_I w(I,M)\overline{w(I,L)}
+   =\Tr(U_j\rho_j),\\
+ w^*U(X)^*w
+ &=\sum_{I,J}(U_b^*)_{IJ}\sum_L w(J,L)\overline{w(I,L)}
+   =\Tr(U_b^*\rho_b).
+\end{align*}
+Since $2b<k$, \eqref{e:short} gives $\rho_b=P_b/d_b$, whence
+\[
+ \Tr(U_j\rho_j)=\Tr(U_b^*\rho_b)
+     =\Tr(U_bP_b)^*/d_b=F_b(\chi).
+\]
+Indeed $\Tr(U_iP_i)=d_i(\chi)$ is the character of the restriction of $W_i$ to $\G$ by \eqref{e:fusion}. This is a self-adjoint polynomial in $\chi$. Subtracting the trace against $P_j/d_j$ gives
+\begin{equation}\label{e:ord-basic}
+                 \Tr(U_j \Delta_j)=F_b(\chi)-F_j(\chi).
+\end{equation}
+
+\smallskip\noindent
+\emph{The traces of the reference projections.}
+The projections $\mathcal Q_i$ and $\mathcal B_i$ of Section~\ref{s:conditional} are free intertwiners. Their traces against $U_{i+1}$ and $U_{i+2}$ can be computed without any commutation assumption on the entries of $u$. For example, the $(a,b)$ block of $\mathcal Q_i U_{i+1}=U_{i+1}\mathcal Q_i$ gives
+\begin{equation}\label{e:Qa}
+          Q_i^a u_{ab} U_i=u_{ab}U_i Q_i^b .
+\end{equation}
+Put $t_i=\Tr(U_{i+1}\mathcal Q_i)=\sum_a p_a\Tr(U_iQ_i^a)$, so that $t_0=\chi$. In \eqref{e:block} the correction term has trace
+\[
+ \Tr(U_iP_i\Pi_aP_i)=\Tr(P_i U_iP_i\Pi_a)=\Tr(U_iP_i\Pi_a)
+\]
+since $P_i$ is numerical and $P_iU_i=U_iP_i$. Thus for $i\geq1$,
+\[
+ t_i=\chi d_i(\chi)-c_i\sum_a p_a\Tr(U_i P_i \Pi_a).
+\]
+For words $I,J$ of length $i-1$, the summand with $a$ fixed is
+\begin{align*}
+ p_a\Tr(U_i P_i \Pi_a)
+ &=\sum_{b,I,J}p_a u_{ab}U_{i-1}(I,J)P_i(bJ,aI)\\
+ &=\frac{1}{c_i}p_a\Tr(U_{i-1}Q_{i-1}^a).
+\end{align*}
+Here $p_a u_{ab}=\delta_{ab}p_a$ by row orthogonality and $(P_i)_{aa}=Q_{i-1}^a/c_i$. Since $\ell_i(x)=d_i(x)-\ell_{i-1}(x)$,
+\begin{equation}\label{e:t}
+     t_i=\chi d_i(\chi)-t_{i-1}=\chi\ell_i(\chi).
+\end{equation}
+
+For two shared letters put $s_i=\Tr(U_{i+2}\mathcal B_i)=\sum_{a,b}p_a\Tr(U_i B_i^{ab})p_b$. Thus $s_0=\sum_{a\ne b}p_a p_b=\chi^2-\chi$. In \eqref{e:twoblock} take $Q=Q_i^a$. By \eqref{e:Qa}, $Qp_aU_i=p_aU_iQ$, whence
+\[
+ \begin{aligned}
+ p_a\Tr(U_i Q \Pi'_b Q)p_b
+  &=\Tr(Qp_aU_i Q \Pi'_b)p_b\\
+  &=\Tr(Qp_aU_i \Pi'_b)p_b=p_a\Tr(U_i \Pi'_b Q)p_b .
+ \end{aligned}
+\]
+This time it is the \emph{column} index of the last factor that is prescribed. In fact
+\begin{align*}
+ p_a\Tr(U_i \Pi'_b Q)p_b
+ &=\sum_{I,J,c}p_a U_{i-1}(I,J) u_{cb} Q(Jb,Ic)p_b\\
+ &=\frac{\ell_i}{d_i}p_a\Tr(U_{i-1}B_{i-1}^{ab})p_b ,
+\end{align*}
+using $u_{cb}p_b=\delta_{cb}p_b$ and \eqref{e:last}. The sum of the first terms of \eqref{e:twoblock} gives
+\[
+  \sum_{a,b}p_a\Tr(U_iQ_i^a)p_b
+  =\left(\sum_a p_a\Tr(U_iQ_i^a)\right)\chi=t_i\chi .
+\]
+In the second terms $d_i/\ell_i$ cancels $\ell_i/d_i$, leaving $s_{i-1}$ to subtract. Consequently
+\begin{equation}\label{e:s}
+ s_i=t_i\chi-s_{i-1}=\chi d_{i+1}(\chi),
+\end{equation}
+since $d_{i+1}(x)+d_i(x)=x\ell_i(x)$.
+
+\smallskip\noindent
+\emph{The traces of the Gram matrices.}
+For $\mathsf H$ apply $T_r^{m-1}$ to $w$ in the order $a,X,Y$ with $|X|=m$, $|Y|=m-1$. Again denote the rotated vector by $w$. In the resulting order $Y,a,X$, multiply $U(Y)u(a)U(X)w=w$ on the left by $(U(Y)u(a))^*$ to obtain
+\[
+ U(X)w=u(a)^*U(Y)^*w.
+\]
+For $\mathsf K$ the same rotation of $a,X,b,Y$ gives $Y,a,X,b$, so
+\[
+ U(X)u(b)w=u(a)^*U(Y)^*w .
+\]
+In both calculations taking the adjoint reverses the order of the first two factors as in Figure~\ref{fig:order}. In particular the entries of the adjoint are
+\begin{equation}\label{e:reverse}
+   (U_i^*)_{IJ}=u_{j_i i_i}\cdots u_{j_1 i_1}
+     = U_i(\rev J,\rev I).
+\end{equation}
+For $\mathsf K$ write out the equality in the coordinate $(Y,a,I,b)$, where $Y\in[N]^{m-1}$ and $I\in[N]^m$. By \eqref{e:reverse},
+\[
+ \sum_{J,e}U_m(I,J)u_{be}\,w(Y,a,J,e)
+  =\sum_{d,Z}u_{da}U_{m-1}(\rev Z,\rev Y)\,w(Z,d,I,b).
+\]
+Multiply on the left by $p_a$ and on the right by $p_b$. Row orthogonality gives $u_{be}p_b=\delta_{be}p_b$ and column orthogonality gives $p_a u_{da}=\delta_{ad}p_a$. For these $a,b$, let
+\[
+ v_{YI}=w(Y,a,I,b)
+       =[T_{w,m}]_{Ya,b\,\rev I}
+\]
+by \eqref{e:bend} in the order $Y,a,X,b$. Reading these particular entries of the intertwiner gives
+\[
+ \sum_J p_a U_m(I,J)v_{YJ} p_b
+ =\sum_Z p_a U_{m-1}(\rev Z,\rev Y)v_{ZI} p_b .
+\]
+Multiply by $\overline{v_{YI}}$ and sum over $Y,I$. Since
+\[
+ \sum_Y v_{YJ}\overline{v_{YI}}=\rho_m^{ab}(J,I),\qquad
+ D(Z,Y):=\sum_I v_{ZI}\overline{v_{YI}}=\rho_{m-1}^{ba}(Z,Y),
+\]
+the equality reads
+\[
+ p_a\Tr(U_m\rho^{ab}_m)p_b
+ = \sum_{Y,Z}p_a U_{m-1}(\rev Z,\rev Y) D(Z,Y)p_b .
+\]
+The word $Y$ runs from $b$ to $a$. By \eqref{e:conditional}, $D=B_{m-1}^{ba}/(N d_m)$ since $2(m-1)+2<k$. The matrix required in the trace has entry $D(Z,Y)$ in \emph{row} $\rev Y$ and \emph{column} $\rev Z$. Transposition fixes the real symmetric projection, and reversal interchanges its endpoint conditions. Thus the matrix in the trace is $\Rr_{m-1}D^{\mathrm t}\Rr_{m-1}=B_{m-1}^{ab}/(N d_m)$.
+
+With just the letter $a$, use $v_{YI}=w(Y,a,I)$ and omit $b,p_b$ throughout. This gives
+\[
+ p_a\Tr(U_m\rho_m^a)
+   =p_a\Tr\big(U_{m-1}\Rr_{m-1}D^{\mathrm t}\Rr_{m-1}\big).
+\]
+Here $D(Z,Y)=\sum_I w(Z,a,I)\overline{w(Y,a,I)}$ has the endpoint $a$ \emph{after} the other $m-1$ letters. Thus its reversed transpose is $Q_{m-1}^a/(N\ell_{m-1})$ by \eqref{e:conditional}, since $2(m-1)+1<k$. Summing over the endpoint indices gives
+\begin{align*}
+ \sum_a p_a\Tr(U_m \rho^a_m)&=t_{m-1}/(N\ell_{m-1}),\\
+ \sum_{a,b}p_a\Tr(U_m\rho^{ab}_m)p_b&=s_{m-1}/(N d_m).
+\end{align*}
+Subtract $t_m/(N\ell_m)$ and $s_m/(N d_{m+1})$, respectively. By \eqref{e:t} and \eqref{e:s},
+\begin{align}
+ \sum_a p_a\Tr(U_m \mathsf H_a)&=\frac{\chi}{N}[L_{m-1}(\chi)-L_m(\chi)],\label{e:even-trace}\\
+ \sum_{a,b}p_a\Tr(U_m \mathsf K_{ab})p_b&=\frac{\chi}{N}[F_m(\chi)-F_{m+1}(\chi)].\label{e:odd-trace}
+\end{align}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.35cm,y=.73cm,font=\small,>=Stealth]
+\foreach \x/\text in {0/{U(Y)},1.4/{u(a)},2.8/{U(X)},4.2/{u(b)}}{
+ \draw (\x-.47,0) rectangle (\x+.47,.58);\node at (\x,.29) {$\text$};}
+\draw[decorate,decoration={brace,amplitude=4pt}](1.88,-.14)--(-.48,-.14) node[midway,below=4pt] {prefix};
+\draw[->](2.1,-.05)--(2.1,-1.23);
+\node at (2.1,-1.55) {$U(X)u(b)\,w=u(a)^*U(Y)^*\,w$};
+\node at (2.1,-2.36) {$p_a\quad\big[\ \text{multiply the row } (Y,a,I,b)\text{ by }\overline{v_{YI}}\text{ and sum over }Y,I\ \big]\quad p_b$};
+\end{tikzpicture}
+\caption{The order used in \eqref{e:odd-trace}. Removing a prefix reverses its order on taking the adjoint. The projections selecting the two endpoints multiply on the outside.}\label{fig:order}
+\end{figure}
+
+\subsection{Norms on the two summands}\label{s:norms}
+Take the inner product of \eqref{e:ord-basic}, \eqref{e:even-trace} or \eqref{e:odd-trace} against $\zeta$. To see which indices are paired, write $I=AB$, $I'=A'B'$, where $|A|=|A'|=i$ and $|B|=|B'|=j'$. For example, a term of \eqref{e:odd-trace} is
+\[
+ \mathsf K_{ab}(AB,A'B')\,
+   \underbrace{p_a U_i(A',A)}_{\rev A',\,a,\,A}
+   \underbrace{U_{j'}(B',B)p_b}_{B,\,b,\,\rev B'}.
+\]
+The two strings under the braces are consecutive intervals of the cyclic word $a,I,b,\rev I'$. Omit $b,p_b$ in \eqref{e:even-trace} and both endpoint letters and factors in \eqref{e:ord-basic}. In the displayed example make the left interval the input by applying $T_r^{-(i+1)}$ to $\mathsf K$, then $\rot_R^{2i+1}$. This gives
+\[
+  T\in\hom_{\mC}(2i+1,2j'+1),\qquad
+  T(B\,b\,\rev B',\rev A\,a\,A')=\mathsf K_{ab}(AB,A'B').
+\]
+Thus $p_a U_i(A',A)$ is indexed by $\rev A,a,A'$ in the matrix calculation. The reversal in the input of \eqref{e:bend} changes the indexing of the factors, leaving their product in the same order.
+
+Write $X_I,Y_J$ for the resulting left and right lists, now indexed by the two intervals. If the left interval is the input of the numerical matrix $T$, then
+\begin{equation}\label{e:lists}
+ \sum_{I,J}T_{JI}\langle\zeta,X_IY_J\zeta\rangle
+ =\big\langle(\overline T\otimes1)(X_I^*\zeta)_I,(Y_J\zeta)_J\big\rangle .
+\end{equation}
+Indeed the first variable is conjugate-linear and $\br{X_I^*\zeta,Y_J\zeta}=\br{\zeta,X_IY_J\zeta}$. For a right input the formula is
+\[
+ \sum_{I,J}T_{IJ}\br{\zeta,X_IY_J\zeta}
+ =\big\langle(X_I^*\zeta)_I,(T\otimes1)(Y_J\zeta)_J\big\rangle .
+\]
+For example, if $T=QTP$ with $P,Q$ real orthogonal projections, insert $P\otimes1$ on the input list and $Q\otimes1$ on the output list in either formula. Cauchy--Schwarz bounds the result by $\|T\|_{\op}$ times the norms of these two projected lists, since $\|\overline T\|_{\op}=\|T\|_{\op}$. To check a right list using the left formula, take
+\[
+ \big(U_{j'}(B',B)p_b\big)^*=p_b U_{j'}(\rev B,\rev B').
+\]
+With $A'=\rev B$, $A=\rev B'$ the left interval $\rev A',b,A$ is exactly $B,b,\rev B'$. The same argument applies without $b$. Reversing an input interval exchanges the paths. The adjoint of the middle singleton capping and the projected adjoint of the middle merge in Section~\ref{s:labels} satisfy
+\[
+  \Rr_{2i+1} S^*=S^*\Rr_{2i},\qquad \Rr_{2i}J=J\Rr_{2i-1}.
+\]
+Indeed reversal preserves the defining kernel conditions and the two projections $P_i$ are interchanged. Thus the same two lower isometries apply in the reversed coordinates.
+
+For an interval of length $s$, denote upper bounds on the \emph{squared} norms of the lists projected to $W_s$ and $W_{s-1}$ by $H_s$ and $R_s$, respectively. The bounds used below are
+\begin{align}
+ H_{2i}&=d_{i-1}\left(N-1-\frac{(x-1)^2}{N-1}
+                   -\frac{N}{N-2}(x-x^2/N)\right),&
+ H_{2i+1}&=x(1-x/N)\ell_i,\label{e:H}\\
+ R_{2i}&=H_{2i-1}/\kappa_i\quad(i\ge2),&
+ R_{2i+1}&=x^2H_{2i}/\lambda_i\quad(i\ge1).\label{e:R}
+\end{align}
+
+\smallskip\noindent
+\emph{The upper summand in length $2i$.}
+It suffices to project the middle pair onto $W_2$ and each outside string onto $W_{i-1}$, since $W_{2i}$ lies in their tensor product. For the middle pair the squared norm is initially $\sum_{a,b}\|u_{ab}\zeta\|^2=N$. Removing the constant row and column leaves $N-1$, as $u$ is the identity on the constant line and preserves its orthogonal complement.
+
+Put $v_a=P_1e_a$. For matrices supported on $W_1$ on both sides, the remaining merge condition is zero diagonal. Its orthogonal complement in this matrix space is spanned by the $v_av_a^*$, with
+\[
+ \sum_a v_av_a^*=P_1,\qquad
+ \br{v_av_a^*,v_bv_b^*}_{\HS}=(\delta_{ab}-1/N)^2 .
+\]
+The squared length on the line through $P_1$ is $(x-1)^2/(N-1)$ by $\Tr(P_1u)=\chi-1$ and $\|P_1\|_{\HS}^2=N-1$. Since $P_1uP_1=u-\eta\eta^*/N$, removing that line leaves diagonal entries acting on $\zeta$ by
+\[
+ \left(p_a-\frac1N-\frac{x-1}{N-1}\left(1-\frac1N\right)\right)\zeta
+     =(p_a-x/N)\zeta .
+\]
+This list sums to zero and has squared norm
+\[
+ \sum_a\|(p_a-x/N)\zeta\|^2=x-2x^2/N+x^2/N=x-x^2/N .
+\]
+On zero-sum coefficients the displayed Gram matrix is $(N-2)/N$ times the identity. The diagonal entries just calculated are the inner products in the matrix variable with the $v_av_a^*$. Hence the squared norm of the remaining projection to their span is $N(x-x^2/N)/(N-2)$, by dividing the sum of squares by that eigenvalue. Finally each projected middle coefficient $Z$ is the first factor of the product. For $V=U_{i-1}|_{W_{i-1}}$,
+\[
+ \sum_{\alpha,\beta}\|V_{\alpha\beta}^* Z^*\zeta\|^2
+ =\sum_\alpha\br{Z^*\zeta,(VV^*)_{\alpha\alpha}Z^*\zeta}
+ =d_{i-1}\|Z^*\zeta\|^2 .
+\]
+This gives $H_{2i}$.
+
+\smallskip\noindent
+\emph{The upper summand in length $2i+1$.}
+In the order $\rev A',a,A$ the entry of the left list is $U_i(A',A)^*p_a\zeta$. Subtracting $U_i(A',A)^*(x/N)\zeta$ has no effect after projection onto $W_{2i+1}$, since the subtracted entry is constant in $a$ and hence in the range of $S_{i+1}^*$. For an upper bound retain only the condition $Q_i^a$ on the row string $A'$ of $U_i$. For $\zeta_a=(p_a-x/N)\zeta$ this gives
+\[
+ \sum_{I,J}\|[(Q_i^aU_i)(I,J)]^*\zeta_a\|^2
+ =\sum_I\br{\zeta_a,(Q_i^aU_iU_i^*Q_i^a)_{II}\zeta_a}
+ =\ell_i\|\zeta_a\|^2.
+\]
+Summing over $a$ bounds the projection onto $W_{2i+1}$ by $H_{2i+1}$ in squared norm.
+
+\smallskip\noindent
+\emph{The lower summand in length $2i+1$.}
+Apply the adjoint of the isometry $S^*/\sqrt{\lambda_i}$ of \eqref{e:Slambda} with domain $W_{2i}$. First project onto $\mathcal H_i$. At each $a$ this acts by $Q_i^a$ on both paths. Then $S$ sums over $a$, and the result is projected onto $W_{2i}$ in the order $\rev A',A$. Before taking adjoints of the entries and dividing by $\sqrt{\lambda_i}$, the sum is
+\[
+ \sum_a Q_i^a p_a U_i Q_i^a
+ =\sum_a p_a U_i Q_i^a
+ =\chi U_iP_i-c_i\sum_a p_a U_iP_i \Pi_aP_i .
+\]
+The first equality uses \eqref{e:Qa}. In the last term move the first $P_i$ to the left of $p_aU_i$. The two outside $P_i$'s can now be omitted under the projection onto $W_{2i}\subseteq W_i\otimes W_i$. In $p_a U_i \Pi_a$ the first column letter is $a$. Its first row letter $c$ satisfies $p_a u_{ca}=\delta_{ac}p_a$. The resulting matrix is supported on equal middle indices, hence is perpendicular to $W_{2i}$. This leaves precisely the projection of $\chi U_i$. For each entry $(\chi U_i(I,J))^*\zeta=x U_i(I,J)^*\zeta$. Division by $\sqrt{\lambda_i}$ gives the bound $R_{2i+1}$.
+
+\smallskip\noindent
+\emph{The lower summand in length $2i$.}
+By \eqref{e:Jkappa} the adjoint of the lower isometry, extended by zero, is
+\[
+ \frac{1}{\sqrt{\kappa_i}}P_{2i-1}M_{i,i+1}(P_i\otimes P_i)
+         \in\hom_{\NC}(2i,2i-1).
+\]
+Thus after projecting both halves take the block with equal middle indices $a,a$ and then project to $W_{2i-1}$. Write $Q_a=Q_{i-1}^a$. As $P_iU_iP_i=P_iU_i$, the block at $a,a$ is
+\begin{align*}
+ (P_iU_i)_{aa}
+ &=\sum_b(\delta_{ab}Q_a-\gamma_i Q_aQ_b)u_{ba}U_{i-1}\\
+ &=Q_a p_a U_{i-1}-\gamma_i Q_a\sum_b u_{ba}U_{i-1}Q_a\\
+ &=Q_a p_a U_{i-1}-\gamma_i Q_a U_{i-1}Q_a .
+\end{align*}
+The second line uses \eqref{e:Qa} before taking the column sum. At fixed middle letter $a$ the two outer strings of a vector in $W_{2i-1}$ already satisfy $Q_a$. Thus under projection the last line reduces to $p_a U_{i-1}-\gamma_i U_{i-1}$. The second term is constant in $a$ and disappears by singleton capping at the middle. The remaining list comes from $p_a U_{i-1}/\sqrt{\kappa_i}$, proving \eqref{e:R}.
+
+\smallskip\noindent
+\emph{Another bound when $k=2m$ and $m$ is even.}
+For the upper input summand the right interval has length $2u_0=m+2$. By \eqref{e:Hends} the partial trace at the last letter of $\mathsf H_a$ vanishes. The semi-circle capping giving this partial trace acts on the right interval alone, so the equality persists after projection on either summand of the left interval. In the product $U_{u_0-1}u$, replacing $u_{cd}$ by $f\delta_{cd}$ gives precisely $f$ times this partial trace, hence contributes zero. Put $q=u_0$, $f=F_1(x)$ and use the right list from
+\[
+ Z=P_q (U_{q-1})_{13}(u-f\one)_{23}P_q
+\]
+on $H^{q-1}\otimes H\otimes\mathcal K$. The two copies of $P_q$ use the support on the two paths. Replacing the middle $P_q$ in $Z^*Z$ by $1$ increases the result in positive order. Unitarity then cancels $(U_{q-1})_{13}^*(U_{q-1})_{13}$. Applying \eqref{e:pt} successively to $P_q$ gives
+\[
+  \Tr_{1,\ldots,q-1}P_q
+   =\left(\prod_{\ell=2}^q\frac{d_\ell}{d_{\ell-1}}\right)P_1
+   =\frac{d_q}{d_1}P_1.
+\]
+Using $\Tr(P_1u)=\chi-1$ gives
+\begin{align*}
+ \sum_{I,J}\|Z(I,J)\zeta\|^2
+ &=\br{\zeta,\Tr(Z^*Z)\zeta}\\
+ &\le \frac{d_q}{d_1}\br{\zeta,\Tr(P_1(u-f\one)^*(u-f\one))\zeta}\\
+ &=\frac{d_q}{d_1}\big((1+f^2)d_1-2f(x-1)\big)=d_q(1-f^2).
+\end{align*}
+
+\subsection{Even and odd distinguishing degrees}\label{s:inequalities}
+For even $k=2m$, put $C=(\ell_{m-1}^{-1}-\ell_m^{-1})/N$ and
+\[
+ D(z)=\tfrac12\left(\sqrt{z\lambda_v C}+\sqrt{z\lambda_v C+4/d_m}\right),
+ \quad
+ (e,Y)=\begin{cases}
+ (x/\sqrt{\lambda_v},\,d_{u_0}(1-F_1(x)^2)),&m\text{ even},\\
+ (1/\sqrt{\kappa_{u_0}},\,H_{m+2}+R_{m+2}),&m\text{ odd}.
+ \end{cases}
+\]
+For even $m$ the displayed $Y$ uses the subtraction in Section~\ref{s:norms}. Projecting the original right list onto the two permitted summands gives the alternative bound $H_{m+2}+R_{m+2}$. Either bound, and hence their minimum, may be used for $Y$.
+\begin{proposition}\label{p:even}
+If $k=2m$ is the least distinguishing degree for $\G$, then
+\begin{equation}\label{e:even}
+ \frac{x^2[L_{m-1}(x)-L_m(x)]^2}{N^2 C}
+       \leq e^2 H_m^2 D(1)^2+H_{m-1}Y/d_{m-1}.
+\end{equation}
+When $m$ is even, for some $z\in[0,1]$ the square root of the left hand side is bounded above by
+\begin{equation}\label{e:z}
+ eH_mD(z)\sqrt z+\sqrt{H_{m-1}Y/d_{m-1}}\,\sqrt{1-z}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $y\in E_k$ take $T_{y,m}=\rot_R^m(y)$ as in \eqref{e:bend}. Put
+\[
+ \mathcal M=\max_{\substack{y\in E_k\\ \|y\|=1}}\|T_{y,m}\|_{\op}.
+\]
+The maximum exists by compactness. Since $T_{r^n}$ preserves $E_k$ and its norm, every $y\in E_k$ satisfies
+\[
+ \|\rot_R^m(T_{r^n}y)\|_{\op}\leq\mathcal M\|y\|
+\]
+for every starting position. Choose a maximiser $w$, placing its maximising row interval at $I$ in the order $a,I,J$ of $\mathsf H$. Thus $\rho_m=T_{w,m}T_{w,m}^*$ when the word is read from $I$. By \eqref{e:equal}, $\vr(\Delta_m)=\rot_R^{-m}(\Delta_m)\in E_k$. Applying the maximum to this tensor gives
+\begin{equation}\label{e:maximalnorm}
+ \mathcal M^2=\|\rho_m\|_{\op}
+ \leq d_m^{-1}+\|\Delta_m\|_{\op}
+ \leq d_m^{-1}+\mathcal M\|\Delta_m\|_{\HS}.
+\end{equation}
+
+In each application below $r$ denotes the cycle on the positions of the fixed vector being rotated. In the order $a,A,B,\rev B',\rev A'$ of Section~\ref{s:one}, put
+\[
+ T=\rot_R^{m-1}(T_r^n\mathsf H)\in\hom_{\mC}(m-1,m+2),\qquad
+ n=\begin{cases}
+    -(v+1),&m\text{ even},\\
+    v,&m\text{ odd}.
+    \end{cases}
+\]
+Indeed the first rotation starts the word at $B$ for even $m$ and at $\rev A'$ for odd $m$. In both cases the last $m-1$ positions become the input. Let $T_-,T_+$ denote the restrictions to the lower and upper input summands. Since $\|T\|_{\HS}^2=\|\mathsf H\|_{\HS}^2=C$, write
+\[
+ \|T_-\|_{\HS}^2=zC,\qquad \|T_+\|_{\HS}^2=(1-z)C,\qquad 0\leq z\leq1 .
+\]
+Summing over $a$ gives $\Delta_m$. This is the singleton capping $S$ of \eqref{e:Slambda} at the centre of the interval of length $2v+1$. It vanishes on the upper summand and acts on $S^*y/\sqrt{\lambda_v}$ by $y\mapsto\sqrt{\lambda_v}y$. Thus $\|\Delta_m\|_{\HS}^2\leq\lambda_v C$. If $m$ is even then $2v+1=m-1$ is the input itself and $\|\Delta_m\|_{\HS}^2=\lambda_v zC$. Solving the quadratic inequality \eqref{e:maximalnorm} gives $\mathcal M\leq D(1)$ in general and $\mathcal M\leq D(z)$ in the latter case.
+
+\smallskip\noindent
+\emph{The lower input.}
+Let $\iota$ be the free isometry of $W_{m-2}$ onto the lower input, given by $S^*/\sqrt{\lambda_v}$ for even $m$ and $J/\sqrt{\kappa_{u_0}}$ for odd $m$. Extended by zero on $W_{m-2}^\perp$, $\iota$ belongs to $\hom_{\NC}(m-2,m-1)$. By right composition and Section~\ref{s:labels},
+\[
+ R_\iota(T)=T\iota=P_{m+2}T\iota P_{m-2}\in\hom_{\mC}(m-2,m+2).
+\]
+Applying the right-side rotation $\rot_R^{-(m-2)}$ gives
+\[
+ R=\rot_R^{-(m-2)}(T\iota)\in\hom_{\mC}(0,2m),
+ \qquad \|R\|=\|T_-\|_{\HS}=\sqrt{zC}.
+\]
+Here $\iota$ takes an orthonormal basis of $W_{m-2}$ to one of the lower input summand. For $D\in\hom_{\NC}(m-2,m+2)$,
+\[
+ \br{D,T\iota}_{\HS}
+   =\br{P_{m+2}DP_{m-2},T\iota}_{\HS}=0
+\]
+since $W_{m-2}$ and $W_{m+2}$ are inequivalent free irreducibles. Hence $R\in E_k$. Although $(m-2)+(m+2)=k$, only the compression of the \emph{free} maps is used for this orthogonality.
+
+Write the output indices of $T\iota$ as $i,B_0,j$ and its input indices as $\rev A_0$, where $|B_0|=m$ and $|A_0|=m-2$. Then $R$ has order $i,B_0,j,A_0$. Applying $T_r^{m-2}$ gives the order on the left below, and a further $T_r$ gives the order on the right.
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.73cm,font=\footnotesize,>=Stealth]
+\node at (0,0) {$A_0$};\node at (1,0) {$i$};\node at (2,0) {$B_0$};\node at (3,0) {$j$};
+\draw[rounded corners](-.44,-.27) rectangle (.44,.27);
+\draw[rounded corners](.64,-.27) rectangle (3.4,.27);
+\draw[->](3.75,0)--(4.7,0);
+\node at (5.4,0) {$j$};\node at (6.4,0) {$A_0$};\node at (7.4,0) {$i$};\node at (8.4,0) {$B_0$};
+\draw[rounded corners](5.04,-.27) rectangle (7.76,.27);
+\draw[rounded corners](8.02,-.27) rectangle (8.78,.27);
+\node at (0,-.66) {$m-2$};\node at (2,-.66) {$m+2$};
+\node at (6.4,-.66) {$m$};\node at (8.4,-.66) {$m$};
+\end{tikzpicture}
+\end{center}
+Thus the equal intervals give the intertwiner
+\[
+ T'=\rot_R^m(T_r^{m-1}R)\in\hom_{\mC}(m,m),\qquad
+ T'(jA_0i,\rev B_0)=(T\iota)(iB_0j,\rev A_0).
+\]
+As $R\in E_k$, \eqref{e:gram} and the definition of $\mathcal M$ give $T'=P_m T'P_m$ and $\|T'\|_{\op}\leq\mathcal M\sqrt{zC}$.
+
+To check the order of the operators, return to the notation $I=AB$, $I'=A'B'$ of Section~\ref{s:one}. A term before restricting the input is of the form
+\[
+ \mathsf H_a(AB,A'B')\,p_a U_v(A',A)U_{u_0}(B',B),
+ \qquad |A|=|A'|=v,\quad |B|=|B'|=u_0 .
+\]
+Use the lower projections calculated in Section~\ref{s:norms}. In the following products the numerical coefficients are now those of $R$. The projections $P_{m+2},P_{m-2}$ on the two lists can be omitted in this pairing since $T\iota=P_{m+2}T\iota P_{m-2}$.
+
+If $m$ is even the interval $\rev A',a,A$ is the input. Applying $S/\sqrt{\lambda_v}$ leaves $\rev A',A$ of length $m-2$. Write $B=iD$, $B'=jD'$. The longer interval is $i,D,\rev D',j$. The ordered product becomes
+\[
+ \frac{1}{\sqrt{\lambda_v}}\,
+   (\chi U_v(A',A))\,(u_{ji}U_{u_0-1}(D',D))
+ =\frac{\chi}{\sqrt{\lambda_v}}\,
+   U_{v+1}(A'j,Ai)\,U_{u_0-1}(D',D).
+\]
+Its intervals are now $j,\rev A',A,i$ and $D,\rev D'$, since $v+1=u_0-1=m/2$. The factor $\chi$ is on the far left, so $\br{\zeta,\chi Z\zeta}=\br{\chi\zeta,Z\zeta}=x\br{\zeta,Z\zeta}$ for the remaining product $Z$.
+
+If $m$ is odd the interval $B,\rev B'$ is the input. Applying $J^*/\sqrt{\kappa_{u_0}}$ leaves $D,b,\rev D'$ with $|D|=|D'|=u_0-1$, where $b$ is the retained middle letter. Write $A=Li$, $A'=L'j$. The longer interval is $j,\rev L',a,L,i$. Here the outside letters occur in the opposite order from the diagram, so it is $i$ that precedes the shorter interval after rotation. Thus
+\[
+ \frac{(p_a U_{v-1}(L',L)u_{ji})\,(U_{u_0-1}(D',D)p_b)}
+      {\sqrt{\kappa_{u_0}}}
+ =\frac{(p_a U_{v-1}(L',L))\,(U_{u_0}(jD',iD)p_b)}
+      {\sqrt{\kappa_{u_0}}}.
+\]
+The two intervals are $\rev L',a,L$ and $i,D,b,\rev D',j$ since $v-1=u_0=(m-1)/2$. In each calculation the single factor $u_{ji}$ stays between the same two strings of operators.
+
+Both length-$m$ intervals are supported on $W_m$ by the singleton cappings and merges of $R\in E_k$. In the diagram, for example, the first two positions of $j,A_0,i$ are the last and first of the original word, so the merge used there is $M_{k,1}$. Thus each projected list has squared norm at most $H_m$. The input of $T'$ corresponds to the right product for even $m$ and the left product for odd $m$. By the two forms of \eqref{e:lists} the absolute value of the lower contribution is bounded by
+\[
+ e\,\sqrt{H_m}\,\mathcal M\sqrt{zC}\,\sqrt{H_m}.
+\]
+
+\smallskip\noindent
+\emph{The upper input.}
+On $W_{m-1}$, \eqref{e:scalar} gives $\|T_+\|_{\op}=\sqrt{(1-z)C/d_{m-1}}$. The two list bounds are $H_{m-1}$ and $Y$ in squared norm. Adding the two estimates in \eqref{e:even-trace} and dividing by $\sqrt C$ gives
+\[
+ \frac{x|L_{m-1}(x)-L_m(x)|}{N\sqrt C}
+ \le eH_m\mathcal M\sqrt z+
+       \sqrt{H_{m-1}Y/d_{m-1}}\sqrt{1-z}.
+\]
+For even $m$ use $\mathcal M\le D(z)$ to get \eqref{e:z}. For either parity use $\mathcal M\le D(1)$ and apply Cauchy--Schwarz to the unit vector $(\sqrt z,\sqrt{1-z})$ to obtain \eqref{e:even}.
+\end{proof}
+
+\begin{proposition}\label{p:odd}
+If $k=2m+1$ is the least distinguishing degree for $\G$, put $a=R_m/d_{m-1}$, $b'=H_m/d_m$. Then
+\begin{equation}\label{e:odd}
+ \frac{[F_m(x)-F_{m+1}(x)]^2}{d_m^{-1}-d_{m+1}^{-1}}\,
+ \begin{cases}1,&m\text{ even},\\ x^2/N,&m\text{ odd}\end{cases}
+ \leq \max(a,b')H_{m+2}+b'R_{m+2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take $z=\vr(\Delta_{m+1})$ for even $m$ and $z=\mathsf K$ for odd $m$ as in Section~\ref{s:two}. In both cases rotate to begin at $B$, and put
+\[
+ T=\rot_R^m(T_r^{-\lceil m/2\rceil}z)\in\hom_{\mC}(m,m+2).
+\]
+Indeed the number of positions before $B$ is $m/2$ for even $m$ and $1+(m-1)/2$ for odd $m$. Write $T_-,T_+$ for the two restrictions as above. Here the input is on the left in \eqref{e:lists}. Write $y_-,y_+$ for the squared lengths of the target list projected onto the images of $\overline{T_-}\otimes1$ and $\overline{T_+}\otimes1$, respectively. These images are orthogonal and the lower input maps into the upper target. Consequently
+\[
+ y_-\le H_{m+2},\qquad y_-+y_+\le H_{m+2}+R_{m+2}.
+\]
+Let $c$ be the scalar obtained by pairing \eqref{e:ord-basic} or \eqref{e:odd-trace} against $\zeta$. By \eqref{e:scalar} and then Cauchy--Schwarz,
+\begin{align*}
+ |c|&\leq\|T_-\|_{\HS}\sqrt{R_m y_-/d_{m-1}}
+        +\|T_+\|_{\HS}\sqrt{H_m y_+/d_m},\\
+ \frac{|c|^2}{\|T\|_{\HS}^2}
+   &\le a y_-+b'y_+
+    = (a-b')y_-+b'(y_-+y_+)\\
+   &\leq\max(a,b')H_{m+2}+b'R_{m+2}.
+\end{align*}
+For even $m$, $c=F_m(x)-F_{m+1}(x)$ and $\|T\|_{\HS}^2=d_m^{-1}-d_{m+1}^{-1}$ by \eqref{e:basic}. For odd $m$ the scalar acquires the factor $x/N$ and the squared norm the factor $1/N$. This gives \eqref{e:odd}.
+\end{proof}
+
+\section{Seven or more points}\label{s:seven}
+Take the character $\ev_\tau$ throughout this section. Thus $u$ is evaluated at the permutation matrix $P_\tau$ and $x=N-2$. First \eqref{e:coarseinitial} gives a bound on the possible distinguishing degrees.
+
+For $y>4$ put $\alpha(y)=(y-2+\sqrt{y(y-4)})/2$, and write $A=\alpha(N)$ and $B=\alpha(N-2)$. The roots of the recurrence in \eqref{e:fusion} are $\alpha(y)$ and $\alpha(y)^{-1}$. The initial values give
+\[
+ d_s(y)=\alpha(y)^s\sum_{i=0}^{2s}\alpha(y)^{-i},\qquad
+ \ell_s(y)=\alpha(y)^s\sum_{i=0}^s\alpha(y)^{-2i}.
+\]
+With $q+q^{-1}=\sqrt y$, $0<q<1$, one has $\alpha(y)=q^{-2}$. The first sum is thus the Chebyshev formula used in Freslon's character estimates \cite[Lemma~3.3 and \S4]{frescut}. Writing $Q_s$ for the polynomial in Freslon, Teyssier and Wang \cite[\S4.2.1, proof of Lemma~4.2]{ftw}, the ratio for their pure transposition walk is
+\[
+     \frac{Q_s(N-2)}{Q_s(N)}=F_s(N-2)
+       =\left(\frac BA\right)^s
+          \frac{\sum_{i=0}^{2s} B^{-i}}{\sum_{i=0}^{2s} A^{-i}} .
+\]
+Here the quantity to be bounded below is the difference $F_b(N-2)-F_j(N-2)$ in \eqref{e:basic}.
+
+As $1<B<A$, comparison of the sums gives $F_s(N-2)\ge(B/A)^s$. To estimate the difference of two such terms put $q_s(y)=d_{s+1}(y)/d_s(y)$. Then
+\[
+ q_0(y)=y-1,\qquad q_s(y)=y-2-\frac1{q_{s-1}(y)},\qquad
+ q_s'(y)=1+\frac{q_{s-1}'(y)}{q_{s-1}(y)^2}\quad(s\ge1).
+\]
+In particular $q_s'(y)\ge1$ and $0<q_s(y)\le y-2$ for $s\ge1$. Therefore
+\[
+ \frac{F_{s+1}(N-2)}{F_s(N-2)}
+ =\frac{q_s(N-2)}{q_s(N)}
+ \le 1-\frac{2}{q_s(N)}\le1-\frac{2}{N-2}.
+\]
+Recall $j=\lfloor k/2\rfloor+1$, $b=k-j$, $g=j-b$ and $t=\lfloor(k-1)/4\rfloor$. As $j\ge b+1$,
+\[
+ F_b(N-2)-F_j(N-2)\ge F_b(N-2)-F_{b+1}(N-2)
+     \ge \frac{2}{N-2}(B/A)^b .
+\]
+On the other hand $A^s\le d_s\le A^s/(1-1/A)$. Substitution in \eqref{e:coarseinitial} gives
+\[
+ \frac{4(B/A)^{2b}}{(N-2)^2}
+ \le\frac{d_t d_{j-t}}{d_{2t-g}}(d_b^{-1}-d_j^{-1})
+ \le\frac{A^{j-(2t-g)-b}}{(1-1/A)^2}.
+\]
+Multiply by $A^b(N-2)^2/4$. Since $b-2t\in\{0,1\}$, $g\in\{1,2\}$ and $A<N-2$, this gives
+\begin{equation}\label{e:tailN}
+ (B^2/A)^b\le \frac{(N-2)^2 A^{b-2t+2g}}{4(1-1/A)^2}
+ \le\frac{(N-2)^7}{4(1-1/A)^2}.
+\end{equation}
+
+For $N\ge16$, $B=N-4-1/B>N-4-1/(N-5)$, whence
+\[
+ \frac{B}{N-2}>1-\frac{2+1/(N-5)}{N-2}\ge\frac{131}{154}>\frac{17}{20}.
+\]
+Also $13<A<N-2$. If $k\ge17$, then $b\ge8$, so $(B^2/A)^b>(17/20)^{16}(N-2)^8$. This contradicts \eqref{e:tailN}, since $14(17/20)^{16}>1/[4(1-1/13)^2]$.
+
+For $N=7$, $B>13/5$ and $A<5$ give $B^2/A>4/3$. For $8\le N\le15$ use $B^2/A>(N-5)^2/(N-2)\ge3/2$. As $A>4$, the right hand side of \eqref{e:tailN} is below $13^7/2<(4/3)^{64}$. Thus $b<64$, excluding every $k\ge130$.
+
+\begin{lemma}\label{l:finiteN}
+The comparisons \eqref{e:even} and \eqref{e:odd} exclude every remaining pair $(N,k)$ except
+\[
+                  N=7,\qquad k\in\{7,8,9,10,11\}.
+\]
+\end{lemma}
+\begin{proof}
+For $N=16+y$ and $7\le k\le16$, replace $\max(a,b')$ by $a+b'$ in \eqref{e:odd}. In \eqref{e:even} put $c=\lambda_v C$ and use
+\[
+ D(1)^2=\frac{c+2/d_m+\sqrt{c(c+4/d_m)}}2\le c+2/d_m,
+\]
+as $(c+2/d_m)^2-c(c+4/d_m)=4/d_m^2$. Both upper bounds are now rational functions of $y$. They are positive for $y\ge0$. Indeed at $x=N-2$ the two formulae in \eqref{e:H} reduce to
+\[
+ H_{2i}=\frac{2(N-3)}{N-1}d_{i-1},\qquad
+ H_{2i+1}=\frac{2(N-2)}{N}\ell_i,
+\]
+and the dimensions, $\lambda_i$, $\kappa_i$ and $1-F_1(N-2)^2$ are positive.
+
+For each of the ten degrees divide the left hand side by the enlarged right hand side and subtract one. In reduced form, with denominator positive at zero, both numerator and denominator have positive constant coefficients and all other coefficients nonnegative (Appendix~\ref{a:computations}). Thus the left hand side exceeds even the enlarged bound for every $y\ge0$.
+
+For $7\le N\le15$ use \eqref{e:even} and \eqref{e:odd} directly at $x=N-2$, retaining the square root and the maximum. Of the $9\cdot123$ pairs with $7\le k\le129$, these inequalities exclude all but the five stated pairs.
+\end{proof}
+
+\subsection{The five seven-point comparisons}
+For $N=7$ the tests of Section~\ref{s:norms} can be projected onto $W_s$ explicitly. Put
+\[
+ Z_s(\tau)(i_1,\ldots,i_s)=\prod_{r=1}^s\delta_{i_r,\tau(i_{s+1-r})},
+ \qquad h_s=\|P_s Z_s(\tau)\|^2 .
+\]
+For example, the words contributing to $Z_5(\tau)$ have the form $i,j,a,\tau(j),\tau(i)$ with $\tau(a)=a$. In even length the two strings give the entries of the tensor power of $P_\tau$ with the column indices reversed. In odd length the condition on $a$ is precisely $p_a(\tau)=1$. All the preliminary path projections act as the identity on $W_s$. Thus $h_s$ may replace $H_s$ in the upper tests and, by the two lower-summand identities, in \eqref{e:R} as well. In what follows $R_s$ includes these substitutions whenever the index of $H$ lies in the table. Appendix~\ref{a:computations} gives
+\[
+\begin{array}{c|ccccc}
+s&2&3&4&5&6\\ \hline
+h_s&4/3&1070/203&560680/92713&
+3535087400/141591933&6841101136480/236667544773 .
+\end{array}
+\]
+
+In degree seven the input has length three and the target length five. Apply the same numerical intertwiner to the tests for all $21$ transpositions. The trace on the left of the comparison is constant on transpositions. Averaging the pairings therefore leaves that scalar unchanged. On families of vectors use the norm $\|(v_\tau)_\tau\|^2=\frac1{21}\sum_\tau\|v_\tau\|^2$.
+
+Identify transpositions with unordered pairs in $[7]$. Let $\Pi$ project onto the space of functions $f$ on these pairs satisfying $\sum_{j\ne i}f(\{i,j\})=0$ for every $i$. By the lower odd calculation of Section~\ref{s:norms}, applying the central singleton capping and projecting gives, after normalisation, the family
+\[
+             \left(\frac{5}{\sqrt{\lambda_1}}P_2 Z_2(\tau)\right)_\tau .
+\]
+This family is fixed by $\Pi$ in its transposition index. Indeed $Z_2(\tau)$ is the vectorisation of $P_\tau$. For $\mathbf 1=\sum_{j=1}^7e_j$,
+\[
+ \begin{aligned}
+ P_{(ij)}&=I-(e_i-e_j)(e_i-e_j)^*,\\
+ \sum_{j\ne i}P_{(ij)}
+    &=5I-7e_ie_i^*+e_i\mathbf 1^*+\mathbf 1e_i^* .
+ \end{aligned}
+\]
+The diagonal matrices vectorise into $\im M_{1,2}^*$ and the last two terms into $\im S_2^*$ and $\im S_1^*$. Hence $P_2$ kills the sum.
+
+Write $I_0,I_1,I_2$ for $\langle P_5Z_5(\tau),Z_5(\sigma)\rangle$ when the pairs are identical, meet in one point, or are disjoint, respectively. Relabelling preserves $W_5$ and gives a common value in each case. For $f\in\im\Pi$ and a pair $e$, summing the two equations at the endpoints of $e$ gives
+\[
+ \sum_{|e'\cap e|=1}f(e')=-2f(e).
+\]
+Summing all seven equations gives $\sum_{e'}f(e')=0$, so $\sum_{e'\cap e=\varnothing}f(e')=f(e)$. The Gram matrix $G$ of the family $(P_5Z_5(\tau))_\tau$ therefore acts on $\im\Pi$ by $I_0-2I_1+I_2$. The seven equations defining $\im\Pi$ are independent, since $b_i+b_j=0$ for every $i\ne j$ forces every $b_i=0$. Consequently the available squared norm on this subspace is
+\[
+ Z=\|(\Pi\otimes P_5)(Z_5(\tau))_\tau\|^2
+   =\frac{\Tr(\Pi G)}{21}
+   =\frac{14}{21}(I_0-2I_1+I_2)=\frac{4211056}{339549}.
+\]
+
+Let $P_-,P_+$ project onto the images of $\overline{T_-}$ and $\overline{T_+}$ in Proposition~\ref{p:odd}. The map on the lower input acts in the same way for each $\tau$, so its image family is still fixed by $\Pi$. The lower image lies in $W_5$. Thus for the family of target tests $Y_0$ one may take
+\[
+ y_-=\|(\Pi\otimes P_-)Y_0\|^2\le Z,\qquad
+ y_+=\|(1\otimes P_+)Y_0\|^2,\qquad y_-+y_+\le h_5+R_5 .
+\]
+Here the final inequality uses orthogonality of the two projections. With $a=R_3/d_2=50/203>b'=h_3/d_3=1070/28217$ this gives
+\[
+       a y_-+b'y_+=(a-b')y_-+b'(y_-+y_+)
+                    \le (a-b')Z+b'(h_5+R_5).
+\]
+
+In degree eight use \eqref{e:z} with $m=4$ and $Y=\min(d_3(1-F_1(5)^2),h_6+R_6)$. On an interval $[l,r]$ the function $D(z)\sqrt z$ is increasing and $\sqrt{1-z}$ decreasing. Hence a bound for the square of \eqref{e:z} on this interval is
+\[
+ \left(\sqrt{e^2 h_4^2\,rD(r)^2}+\sqrt{(1-l)h_3Y/d_3}\right)^2 .
+\]
+Take the largest of the twenty bounds for $l=t/20$, $r=(t+1)/20$, $0\le t<20$. In degrees nine to eleven use \eqref{e:even} or \eqref{e:odd} with the tabulated $h_s$ for $s\le6$ and \eqref{e:H} for larger $s$. In each case the ratio of the squared quantity to its proposed upper bound strictly exceeds the entry shown.
+\[
+\begin{array}{c|ccccc}
+ k&7&8&9&10&11\\\hline
+ \text{lower bound}&1.172&1.017&1.119&1.172&1.230 .
+\end{array}
+\]
+Every pair left by Lemma~\ref{l:finiteN} is thereby excluded. This proves Theorem~\ref{main} for $N\ge7$.
+
+\section{Six points}\label{s:six}
+For $N=6$ a transposition gives $x=4$. Now $d_i(4)=2i+1$, while $d_i(6)$ grows exponentially. In particular, with $\alpha(4)=1$ by continuity, the factor $B^2/A$ in \eqref{e:tailN} is less than one. Instead apply Propositions~\ref{p:even} and \ref{p:odd} at a point of the spectrum of $\chi$ in $\Cr(\G)$. The interval required is
+\[
+                        x_0<x<6,\qquad x_0=\frac{237}{50}.
+\]
+The principal graph will give a lower bound for the largest spectral value. If that value is six, finite maximality will be used to find a smaller one.
+
+\subsection{The principal graph and a lower bound for the character}\label{s:principal}
+\begin{lemma}\label{l:graph}
+If $N=6$ and the least distinguishing degree is $k\geq7$, then $\|\chi\|_{\Cr(\G)}>237/50$.
+\end{lemma}
+\begin{proof}
+\emph{The planar algebra of the action.}
+For a magic unitary $u$, the map
+\[
+ \beta:\C^N\to\C^N\otimes\reg(\G),\qquad
+ e_j\longmapsto\sum_i e_i\otimes u_{ij}
+\]
+is a coaction on the algebra of functions on $[N]$. Indeed $e_je_\ell=\delta_{j\ell}e_j$ and $\sum_j e_j=1$ are respected by row orthogonality and the row sums. The coproduct formula gives coassociativity. The column sums give
+$(\psi\otimes\id)\beta(e_j)=1/N$ for the uniform trace $\psi$. Its associated representation is $u$ on $H$, and the tensor powers have matrices $U_r$ in the order of Section~\ref{s:fixed}.
+
+In a shaded planar algebra an $r$-box has $2r$ boundary points. A choice of the shading at the distinguished boundary interval gives the sign $+$ or $-$. A planar tangle joins boundary points in pairs by strings without crossings, allowing also closed strings. It acts multilinearly on the labels of the internal boxes, with values in the space of the outside box. Gluing tangles gives composition. In particular stacking two $r$-boxes gives multiplication and reflection with conjugation gives the adjoint.
+
+For Jones' spin planar algebra \cite[Example~2.8]{jplanar}, \cite[Example~4.2]{jgraph}, take the star with one even vertex $*$ and odd vertices $1,\ldots,N$. The positive $r$-box space has basis the walks
+\[
+ (*,i_1,*,i_2,*,\ldots,*,i_r,*)\longleftrightarrow
+ e_{i_1}\otimes\cdots\otimes e_{i_r}.
+\]
+Thus $r$ is the number of tensor positions. In a tangle the odd regions are labelled by elements of $[N]$ and one sums over the internal labels. The weights at the turns come from the positive eigenvector $\nu(*)=\sqrt N$, $\nu(i)=1$ of the star. In particular a circle with outside label $v$ contributes
+\[
+ \sum_{w\sim v}\frac{\nu(w)}{\nu(v)}
+ =\begin{cases}N/\sqrt N,&v=*,\\ \sqrt N,&v\in[N].\end{cases}
+\]
+Both shadings therefore give the same modulus $\delta=\sqrt N=\sqrt6$ \cite[Proposition~2.8.1]{jplanar}.
+
+Banica's construction for the trace-preserving coaction gives a planar $*$-subalgebra with positive box spaces
+\[
+ \mathcal A_{r,+}=\operatorname{Fix}(u^{\otimes r})
+                 =\hom_{\mC}(0,r)
+\]
+under this identification \cite[Theorem~2.4(ii)]{coaction}, \cite[\S5, proof preceding Definition~5.5]{planar}. See also \cite[Proposition~5.6]{pinv} for the abelian Markov inclusion $\C\subset\C^N$. To see how rotation acts on these spaces, put $\sigma=(1\,2\,\cdots\,r)$ for $r\geq2$ and let $Q_{\G}^{(r)}=(\id\otimes h_\G)U_r$ be the Haar projection. The $(I,J)$ entries of $T_\sigma Q_{\G}^{(r)}$ and $Q_{\G}^{(r)}T_\sigma$ agree since
+\[
+ h_\G(u_{i_2j_1}\cdots u_{i_rj_{r-1}}u_{i_1j_r})
+     =h_\G(u_{i_1j_r}u_{i_2j_1}\cdots u_{i_rj_{r-1}}).
+\]
+The equality uses traciality of $h_\G$. Thus the rotation preserves the range of $Q_{\G}^{(r)}$ without requiring $T_\sigma U_r=U_rT_\sigma$.
+
+The $+$ zero-box space is scalar since there is just one even vertex. A $-$ zero-box can be regarded as a function on the odd vertices by adjoining one strand. In the subalgebra this belongs to $\mathcal A_{1,+}$, which consists of constant functions by transitivity of $S_N\leq\G$. Thus both zero-box spaces are scalar, giving connectedness. All box spaces are finite-dimensional. The positive definite trace pairing on the spin algebra restricts to a positive definite pairing. Finally, closing a diagram on the two sides gives the same scalar. In the spin calculation the closure with the outside spin summed is the average, with weights $1/N$, of the closures with the outside spin prescribed. The latter are independent of that spin by connectedness. This is the sphericality argument of Jones \cite[Proposition~2.8.2 and the preceding paragraph]{jplanar}. These properties give a subfactor planar algebra.
+
+\smallskip\noindent
+\emph{The graph of the invariant spaces.}
+Write $\Gamma=\Gamma_+$ for the principal graph on the positive shading, rooted at $o$, and $A_\Gamma$ for its adjacency matrix, counting multiplicities. This graph is constructed from the inclusions $\mathcal A_{r,+}\subseteq\mathcal A_{r+1,+}$ obtained by adjoining a strand on the right. The star above describes the ambient spin spaces. For example, its even vertex has $N$ neighbours, whereas $o$ has just one edge since $\dim\mathcal A_{1,+}=1$.
+
+More precisely, the vertices represent the simple summands obtained by successively adjoining a strand to the empty diagram, identifying equivalent summands on their reappearance. An edge counts a copy of one summand in the result of adjoining a strand to the other. The graph is connected, bipartite and locally finite. The path algebra description of Jones \cite[Definition~3.1.2 and Theorem~3.1.3]{jplanar}, cf.~\cite[Definitions~2.2, 2.3 and 2.6]{bp}, gives
+\[
+ \mathcal A_{r,+}\simeq\bigoplus_{v:n_r(v)>0}M_{n_r(v)}(\C),\qquad
+ n_0(v)=\delta_{ov},\qquad n_{r+1}(v)=\sum_t n_r(t)(A_\Gamma)_{tv}.
+\]
+Thus $n_r(v)$ counts paths of length $r$ from $o$ to $v$, allowing backtracking. The row and column of a matrix unit give two such paths. Following the first and returning along the second gives a closed walk of length $2r$ at $o$. Conversely, divide such a walk at step $r$ to recover the two paths. As $\Tr U_r=\chi^r$, taking the trace of the Haar projection now gives
+\begin{equation}\label{e:rootedcounts}
+ h_\G(\chi^r)=\Tr Q_{\G}^{(r)}=\dim\hom_{\mC}(0,r)
+       =\sum_v n_r(v)^2=(A_\Gamma^{2r})_{oo}.
+\end{equation}
+
+The same theorem of Jones gives a strictly positive function $\mu$ with $A_\Gamma\mu=\delta\mu$. For a vertex $v$ of depth $j=\operatorname{dist}(o,v)$, $\mu(v)$ is $\delta^j$ times the normalised trace of a minimal projection in the corresponding summand at level $j$. For any finite connected subgraph containing $o$, with adjacency matrix $A'$ and positive unit Perron vector $\zeta$, restriction gives $A'\mu\leq\delta\mu$. Taking the inner product with $\zeta$ gives $\|A'\|\leq\delta$. Given a finitely supported vector, take a finite ball containing its support and all neighbours of its support. The action of $A_\Gamma$ on this vector agrees with that of the adjacency matrix of the ball. Thus the adjacency operator is bounded on $\ell^2(\Gamma)$ with norm $\sup_{A'}\|A'\|$. Moreover,
+\[
+  |\zeta(o)|^2\|A'\|^{2r}\leq ((A')^{2r})_{oo}
+       \leq (A_\Gamma^{2r})_{oo}\leq\|A_\Gamma\|^{2r}.
+\]
+The first inequality retains the Perron term in the spectral decomposition and the second counts only walks in the subgraph. Take $2r$th roots, let $r$ tend to infinity and then take the supremum over $A'$, cf.~\cite[formulae~(1) and (3)]{mohar}.
+
+Put $L=\|\chi\|_{\Cr(\G)}$. As $\chi\geq0$, $L$ belongs to its reduced spectrum. Faithfulness of $h_\G$ gives positive mass $c_\epsilon$ to $(L-\epsilon,L]$ in the distribution of $\chi$ for $0<\epsilon<L$. Indeed one can take a nonnegative continuous function supported there and nonzero at $L$. Hence
+\[
+ c_\epsilon(L-\epsilon)^r\leq h_\G(\chi^r)\leq L^r,\qquad
+ L=\lim_{r\to\infty}h_\G(\chi^r)^{1/r}=\|A_\Gamma\|^2
+\]
+by \eqref{e:rootedcounts}. If $\Gamma$ is finite, $\mu$ itself is a Perron vector and $L=\delta^2=6$. For an infinite graph $\mu$ need not be square summable.
+
+\smallskip\noindent
+\emph{The first branch and principal graph stability.}
+Suppose $\Gamma$ is infinite. On a simple infinite path rooted at an end the successive distances from the root of a closed walk of length $2r$ form a Dyck path. There are $C_r$ such walks, where $C_r$ is the $r$th Catalan number. By \eqref{e:rootedcounts} and \cite[Proposition~4.1(2)]{bc}, the counts for $\Gamma$ agree with $C_r$ for $r<k$ and exceed $C_k$ at $r=k$.
+
+Consequently $\Gamma$ must depart from the simple path. Let $D$ be the first depth at which this occurs on passing to the next depth. Up to depth $D$ there is one vertex at each depth, joined to its predecessor by a single edge. Since $\Gamma$ is infinite, the vertex at depth $D$ has successors, say with edge multiplicities $a_1,\ldots,a_s$. No return of length less than $2D+2$ reaches them. A return of length $2D+2$ reaching one must go straight out and straight back, with $a_j$ choices in each direction for successor $j$. Thus
+\[
+ (A_\Gamma^{2D+2})_{oo}-C_{D+1}=\sum_{j=1}^s a_j^2-1>0,
+ \qquad D=k-1\geq6.
+\]
+
+Write $\Gamma_+(d)$ for the truncation through depth $d$. Stability at depth $d$ means that the edges between depths $d$ and $d+1$ are simple and no two of them share an endpoint \cite[Definitions~2.7 and 2.12]{bp}. Thus a split, a merger or a multiple edge gives instability. The following form of principal graph stability requires a hypothesis on only one of the two graphs.
+
+\begin{quote}
+\emph{Bigelow and Penneys \cite[Theorem~1.3, p.~4]{bp}.}
+Let a subfactor planar algebra have modulus $\delta>2$ and principal graphs $\Gamma_+,\Gamma_-$. Suppose $\Gamma_+(d+1)$ differs from the path $A_{d+2}$ rooted at one end. If $\Gamma_+$ is stable at depths $d$ and $d+1$, then both graphs are finite and both are stable at every depth from $d+1$ onwards.
+\end{quote}
+
+Here $\delta=\sqrt6>2$. For every $d\geq D$ the truncation through $d+1$ contains the first split or multiple edge. As $\Gamma_+$ is infinite, at least one of $d,d+1$ is unstable. No hypothesis about the dual graph $\Gamma_-$ is needed.
+
+\smallskip\noindent
+\emph{A tree with a split at every unstable depth.}
+Put $\lambda=\sqrt{x_0}$ and suppose $\|A_\Gamma\|\leq\lambda$. There is a strictly positive function $z$ with $A_\Gamma z\leq\lambda z$. Indeed, take Perron vectors on the finite rooted balls, normalised to have value one at $o$. Across any edge of a ball both the ratio of the two values and its reciprocal are at most $\lambda$. At distance $j$ the values therefore lie in $[\lambda^{-j},\lambda^j]$. A diagonal subsequence converges at every vertex, and the inequality passes to the limit by local finiteness.
+
+Orient the edges by increasing depth. At each vertex other than $o$, keep one incoming edge, choosing a parent of greatest weight. For each discarded edge $pv$ attach two new leaves to $p$, each of weight $z_p/\lambda$. Indeed, if $qv$ is retained, then
+\[
+            \lambda z_v\geq z_p+z_q\geq2z_p,
+            \qquad 2z_p/\lambda\leq z_v .
+\]
+This includes two parallel edges, when $p=q$. At $p$ the two leaves contribute at most the former contribution of $v$, at $v$ a term has been removed, and each leaf satisfies equality. Every old vertex keeps its depth and a unique path to the root. The resulting infinite tree still satisfies the same inequality at every vertex. Every split persists and every merger gives a split one level before the merging vertex, as in Figure~\ref{fig:tree}. Thus at each formerly unstable depth there is a vertex with at least two children.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.05cm,y=.73cm,>=Stealth,font=\small]
+\foreach \x/\n in {0/p,1.8/q}{\fill (\x,0) circle(2pt) node[above] {$\n$};\draw(\x,0)--(.9,-1.3);}
+\fill(.9,-1.3) circle(2pt) node[below] {$v$};
+\draw[->](2.4,-.65)--(3.55,-.65);
+\fill(4.3,0) circle(2pt) node[above] {$p$};\fill(6.1,0) circle(2pt) node[above] {$q$};
+\draw(4.3,0)--(3.85,-1.3);\draw(4.3,0)--(4.75,-1.3);\draw(6.1,0)--(5.75,-1.3);
+\fill(3.85,-1.3) circle(2pt);\fill(4.75,-1.3) circle(2pt);\fill(5.75,-1.3) circle(2pt) node[below] {$v$};
+\node at (4.3,-1.9) {$z_p/\lambda$ each};
+\end{tikzpicture}
+\caption{At a merger with $z_q\ge z_p$, the edge $qv$ is kept. Each discarded edge is replaced at its own parent.}\label{fig:tree}
+\end{figure}
+\smallskip\noindent
+\emph{Bounds on the ratios along the edges.}
+For a vertex $v$ with parent $p$ put $R_v=\lambda z_v/z_p$. Dividing the inequality at $v$ by $z_v/\lambda$ gives
+\[
+         \frac{x_0}{R_v}+\sum_{t\text{ child of }v}R_t\leq x_0 .
+\]
+In particular $R_v\geq1$. A lower bound $s$ for the sum yields $R_v\geq x_0/(x_0-s)$ when $s<x_0$, whereas $s\geq x_0$ is impossible. For the finite calculation use the nondecreasing function
+\[
+  \omega(s)=
+  \begin{cases}
+     \min\{x_0,x_0/(x_0-s)\},&s<x_0,\\
+     x_0,&s\geq x_0 .
+  \end{cases}
+\]
+Truncating at $x_0$ only weakens a feasible lower bound. If the subtree at $v$ is infinite, local finiteness gives an infinite ray from $v$. Applying the inequality along its first $100$ vertices, starting with the last, gives $R_v\geq\omega^{100}(0)$, where the exponent denotes iteration.
+
+For $M\subseteq\{0,\ldots,11\}$ require that at each depth in $M$, measured from the root of a subtree, some vertex have at least two children. Write $a(M)$ for a lower bound on the ratio at this root, $b(M)$ for the corresponding bound when the subtree is infinite, and $c(M)$ for a lower bound on the sum of the root ratios in a nonempty forest satisfying the requirements collectively. Start with
+\[
+          a(\varnothing)=c(\varnothing)=1,\qquad
+          b(\varnothing)=\omega^{100}(0).
+\]
+For nonempty $M$ put $M'=\{j-1:j\in M,\ j>0\}$. For $d=a,b$, obtain $d(M)$ by applying $\omega$ to the minimum of the applicable quantities
+\[
+ \begin{array}{ll}
+ d(M') &\text{if }0\notin M,\\
+ d(J)+c(M'\setminus J)&\text{for all }J\subseteq M'.
+ \end{array}
+\]
+Indeed, a single child must carry all the requirements in $M'$. With at least two children, distinguish one child, choosing an infinite child when the tree is infinite. For each required depth choose a vertex witnessing a split. The witnesses below the distinguished child account for some $J$, possibly empty, and the remaining children form a nonempty forest. Similarly
+\[
+ c(M)=\min\Big(\{a(M)\}\cup
+        \{a(J)+c(M\setminus J):\varnothing\ne J\subsetneq M\}\Big).
+\]
+Here trees with no chosen witness can be discarded since their ratios are positive. These formulae give lower bounds by induction, first on the greatest required depth and then, for forests, on the number of required depths. In particular no common ray through the witnesses has been assumed.
+
+Return to the unique vertex $v$ at depth $D$. Its subtree is infinite. The set $M$ of relative depths $0,\ldots,11$ at which a split occurs contains $0$ and meets each pair $\{j,j+1\}$ for $0\leq j\leq10$. There are $233$ such sets, since the last eleven entries of the indicator string have no consecutive zeros. In the opposite direction let $p$ be the parent of $v$, and $q$ the parent of $p$. Reading the path back towards $o$ there are $D-1\geq5$ vertices starting at $q$, so $\lambda z_q/z_p\geq\omega^5(0)$. At $p$ this gives
+\[
+                       R_v+\omega^5(0)\leq x_0 .
+\]
+Rounding the lower bounds down in units of $10^{-8}$ as in Appendix~\ref{a:computations} gives
+\begin{equation}\label{e:graphnums}
+ R_v\geq\min_M b(M)\geq3.32611381,\qquad
+ R_v\leq x_0-\omega^5(0)\leq3.31895385 .
+\end{equation}
+Rounding down in the subtracted term enlarges the upper bound. Thus $\|A_\Gamma\|>\lambda$, and $\|\chi\|_{\Cr(\G)}=\|A_\Gamma\|^2>x_0$.
+\end{proof}
+
+\subsection{An interior spectral value}\label{s:interior}
+As $0\leq\chi\leq6$, its reduced norm is the largest point in its reduced spectrum. If the norm is less than six, Lemma~\ref{l:graph} gives the required $x$. Suppose the norm is six. At $x=6$ both character differences in \eqref{e:even} and \eqref{e:odd} vanish, so it remains to exclude an isolated point at six.
+
+Were six isolated, continuous functional calculus would give a nonzero projection $p=\one_{\{6\}}(\chi)$ in $\Cr(\G)$. Then
+\[
+ 0=p(6-\chi)p=\sum_i ((1-u_{ii})p)^*((1-u_{ii})p).
+\]
+Each summand is positive, so $(1-u_{ii})p=0$. Thus $u_{ii}p=p$, and $u_{ij}p=u_{ij}u_{ii}p=0$ for $j\ne i$. Applying these identities from the right in any monomial gives $ap=\varepsilon(a)p$ for $a\in\reg(\G)$. Only the algebraic counit on $\reg(\G)$ has been used here. Faithfulness gives $h_\G(p)>0$, so Cauchy--Schwarz yields
+\[
+       |\varepsilon(a)|=\frac{|h_\G(ap)|}{h_\G(p)}
+                \leq\frac{\|a\|_{L^2(h_\G)}}{\sqrt{h_\G(p)}} .
+\]
+By Kac orthogonality \cite[Theorem~1.4.3]{nt}, for a finite set $F$ of inequivalent irreducible representations $u^\alpha$ of dimensions $d_\alpha$ the coefficients $\sqrt{d_\alpha}\,u^\alpha_{ij}$ form an orthonormal family. On this family the counit takes the values $\sqrt{d_\alpha}\,\delta_{ij}$. By the preceding bound its squared norm on their span satisfies
+\[
+ \sum_{\alpha\in F}\sum_{i,j=1}^{d_\alpha}
+      |\sqrt{d_\alpha}\,\delta_{ij}|^2
+       =\sum_{\alpha\in F}d_\alpha^2\leq\frac{1}{h_\G(p)} .
+\]
+Each term $d_\alpha^2$ is at least one, whereas the upper bound is independent of $F$. Thus only finitely many irreducibles occur. Their matrix coefficients span $\reg(\G)$, which is therefore finite-dimensional. It is then already complete in the universal norm. Proposition~\ref{p:finite} in Appendix~\ref{a:finite} excludes this for an exotic quantum permutation group. Hence in this case six is a limit of smaller spectral values. In either case there is a reduced spectral value $x_0<x<6$ to which Section~\ref{s:ordered} applies.
+
+\subsection{The spectral comparisons}\label{s:monotone}
+Take $x_0\leq x<6$ and put $\widehat H_i=H_i/(6-x)$, $\widehat R_i=R_i/(6-x)$. Equations \eqref{e:H} and \eqref{e:R} give
+\begin{align*}
+ \widehat H_{2i}&=(16-x)d_{i-1}/20,&
+ \widehat H_{2i+1}&=x\ell_i/6,\\
+ \widehat R_{2i}&=\widehat H_{2i-1}/\kappa_i,&
+ \widehat R_{2i+1}&=x^2\widehat H_{2i}/\lambda_i .
+\end{align*}
+Put $A=\alpha(6)=2+\sqrt3$. By the geometric formulae in Section~\ref{s:seven} the successive ratios of $d_i$ and of $\ell_i$ exceed $A$. Also $\ell_i/\ell_{i-1}\leq4$ by the recurrence. As $d_i=\ell_i+\ell_{i-1}$ for $i\geq1$,
+\[
+ 1\leq d_i/\ell_i<4/3,\quad
+ \kappa_i=1-\frac{d_{i-1}}{3\ell_{i-1}}>1/2,\quad
+ \lambda_i=6-\frac{12\ell_{i-1}}{d_i}>3 .
+\]
+In \eqref{e:odd} the larger of the two coefficients is $R_m/d_{m-1}$. Indeed,
+\begin{align*}
+ \frac{R_{2i+1}}{H_{2i+1}}
+ &=\frac{6x(16-x)d_{i-1}}{20\lambda_i\ell_i}
+ \geq\frac{6\cdot4\cdot10}{20\cdot6\cdot4}=\frac12,\\
+ \frac{R_{2i}}{H_{2i}}
+ &=\frac{20x\ell_{i-1}}{6\kappa_i(16-x)d_{i-1}}
+ \geq\frac{20\cdot4}{6\cdot12\cdot(4/3)}>\frac12 ,
+\end{align*}
+whereas $d_{m-1}/d_m<1/3$.
+
+\smallskip\noindent
+\emph{Reduction to $x_0$.}
+For $p_i(x)=d_i(x)$ or $\ell_i(x)$, write $f_i(x)=p_i(x)/p_i(6)$, that is, $F_i(x)$ or $L_i(x)$ respectively. Put
+\[
+  J_s(x)=\frac{f_s(x)-f_{s+1}(x)}{6-x},\qquad
+  B_s(x)=p_s(x)p_{s+1}(6)-p_{s+1}(x)p_s(6).
+\]
+The three-term recurrence gives $B_0(x)=6-x$ and
+$B_s(x)-B_{s-1}(x)=(6-x)p_s(x)p_s(6)$ for $s\geq1$. On summing, the Christoffel--Darboux identity \cite[Theorem~3.2]{simon} reads
+\[
+    J_s(x)=\frac{\sum_{r=0}^s p_r(x)p_r(6)}{p_s(6)p_{s+1}(6)} .
+\]
+For $r\geq1$, $p_r$ is the characteristic polynomial of the tridiagonal matrix of size $r$ with ones immediately off the diagonal and twos on the diagonal, apart from the first diagonal entry one in the $d$ case. Expansion along the last row gives the recurrence. The eigenvalues $t_j$ lie in $[0,4]$ by the row bounds. Thus $p_r(x)>0$ for $x>4$ and
+\[
+           \frac{xp_r'(x)}{p_r(x)}=\sum_{j=1}^r\frac{x}{x-t_j}\geq1 .
+\]
+Hence for $s\geq1$,
+\[
+ xJ_s'(x)\geq\frac{\sum_{r=1}^s p_r(x)p_r(6)}{p_s(6)p_{s+1}(6)}
+        \geq\frac12 J_s(x),
+\]
+since $p_1(x)p_1(6)>1=p_0(x)p_0(6)$.
+
+In odd degree divide \eqref{e:odd} by $(6-x)^2$ and, for $m$ odd, also by $x^2$. The left hand side becomes a positive constant times $J_m(x)^2$ with $f_i=F_i$. Before the possible division by $x^2$ the two terms on the right are
+\[
+      \frac{\widehat R_m\widehat H_{m+2}}{d_{m-1}},
+           \qquad
+      \frac{\widehat H_m\widehat R_{m+2}}{d_m}.
+\]
+For even $m$ each has the factor $x(16-x)$, and for odd $m$ each has the factor $x^3(16-x)$, with the remaining factors independent of $x$. After division the ratio of left to right is increasing since
+\[
+        2J_m'(x)/J_m(x)\geq1/x>1/x-1/(16-x).
+\]
+
+In even degree divide \eqref{e:even} by $x^2(6-x)^2$. The left hand side becomes $J_{m-1}(x)^2/(36C)$ with $f_i=L_i$. The two terms on the right are
+\[
+ \frac{e^2}{x^2}\widehat H_m^2 D(1)^2,\qquad
+ \frac{\widehat H_{m-1}}{x^2 d_{m-1}}\,\frac{Y}{6-x}.
+\]
+For even $m$, $e^2/x^2=1/\lambda_v$ and $(1-F_1(x)^2)/(6-x)=(x+4)/25$. Thus the terms are positive multiples of $(16-x)^2$ and $(x+4)/x$ respectively. For odd $m$ the first term is constant. In the second, $\widehat H_{m-1}$ is proportional to $16-x$ and $Y/(6-x)=\widehat H_{m+2}+\widehat R_{m+2}$. The result is a positive linear combination of $(16-x)/x$ and $(16-x)^2$. Thus the right hand side is nonincreasing. In both parities of $k$ a strict contradiction at $x_0$ persists on $[x_0,6)$.
+
+\smallskip\noindent
+\emph{Degrees $k\geq66$.}
+Fix $x=x_0$ and divide \eqref{e:even} and \eqref{e:odd} by $(6-x_0)^2$ alone. The geometric formulae give
+\[
+                 A^i\leq\ell_i\leq d_i\leq A^i/(1-A^{-1}).
+\]
+In particular $\widehat H_r\leq A^{r/2}$. For $r=2i$ use $(16-x_0)/20<3/5$ and $1/(1-A^{-1})<3/2$, and for $r=2i+1$ use $(x_0/6)/(1-A^{-1})<\sqrt A$. Since $1/\kappa_i<2$ and $x_0^2/\lambda_i<8$, also $\widehat R_r\leq8A^{(r-1)/2}$ wherever $R_r$ is used. Hence in odd degree the right hand side is bounded by
+\[
+ \frac{8A^{(m-1)/2}A^{(m+2)/2}}{A^{m-1}}
+ +\frac{A^{m/2}8A^{(m+1)/2}}{A^m}
+ =8(A^{3/2}+A^{1/2})<80 .
+\]
+In even degree $e^2<8$ and $C\leq A^{-(m-1)}/6$, whence
+\[
+ D(1)^2\leq6C+4/d_m\leq (A+4)A^{-m}<8A^{-m}.
+\]
+For odd $m$ the sum $\widehat H_{m+2}+\widehat R_{m+2}$ is at most $9A^{(m+2)/2}$. For even $m$ the same bound holds for $d_{u_0}(x_0+4)/25$ since $u_0=(m+2)/2$. Substituting these bounds for $Y/(6-x_0)$ gives, for the even right hand side,
+\[
+    8A^m\cdot8A^{-m}
+        +\frac{A^{(m-1)/2}\cdot9A^{(m+2)/2}}{A^{m-1}}
+      =64+9A^{3/2}<136 .
+\]
+
+For the left hand sides put $B=\alpha(x_0)$. The geometric formulae give $f_s(x_0)\geq(B/A)^s$ for either sequence since $B<A$. Write $q_s(y)=p_{s+1}(y)/p_s(y)$ for $y>4$. Then $q_0'(y)=1$ and
+\[
+ q_s(y)=y-2-1/q_{s-1}(y),\qquad
+ q_s'(y)=1+q_{s-1}'(y)/q_{s-1}(y)^2\geq1 \quad(s\geq1).
+\]
+Thus $q_s(6)\leq4$ for $s\geq1$ and
+\[
+ J_s(x_0)=f_s(x_0)\frac{q_s(6)-q_s(x_0)}{(6-x_0)q_s(6)}
+                  \geq\frac14(B/A)^s .
+\]
+In odd degree $(d_m^{-1}-d_{m+1}^{-1})^{-1}\geq d_m\geq A^m$ and the extra factor for odd $m$ is $x_0^2/6>1$. In even degree $x_0^2/(36C)\geq(x_0^2/6)\ell_{m-1}\geq A^{m-1}$. Taking $s=m$ and $s=m-1$ respectively bounds either left hand side below by
+\[
+ \frac{1}{16}(B^2/A)^s
+   \geq\frac{1}{16}(7/5)^{m-1}>136\qquad(m\geq33),
+\]
+using $B>2.30$, $A<3.74$ and $(7/5)^{32}>16\cdot136$.
+
+\smallskip\noindent
+\emph{Degrees $7\leq k\leq65$.}
+At $x_0=237/50$ the recurrences for $d_i$ and $\ell_i$ give rational values. For each of these $59$ degrees take the ratio of the left hand side to the right hand side in \eqref{e:even} or \eqref{e:odd}, bounding the square root in $D(1)^2$ upwards as in Appendix~\ref{a:computations}. The three smallest resulting ratios, rounded down, are
+\[
+ \begin{array}{c|ccc}
+ k&7&8&9\\\hline
+ \text{lower bound}&1.02154&1.04888&1.14078
+ \end{array}
+\]
+and all exceed one. This excludes every $x_0\leq x<6$, contradicting the interior spectral value above and completing the proof of Theorem~\ref{main}.
+
+\appendix
+\section{Finite maximality}\label{a:finite}
+
+The norm argument at six points uses the following result independently of the spectral comparisons. As in \cite[immediately before Proposition~5.12]{analysis}, finiteness refers to the dimension of the function algebra.
+
+\begin{proposition}\label{p:finite}
+Let $S_N\leq\G\leq S_N^+$. If $\Cu(\G)$ is finite-dimensional, then $\G=S_N$.
+\end{proposition}
+\begin{proof}
+For $N\leq3$ the two endpoints agree. At $N=4,5$ use the results cited in the introduction and the infinite dimensionality of $\Cu(S_N^+)$ for $N\geq4$ \cite[Remark~(1) following Theorem~3.1]{wang}. Suppose henceforth that $N\geq6$ and that $\G$ strictly contains $S_N$. Write $\mC=\mathcal C_{\G}$. If $\G=S_N^+$ the function algebra is infinite-dimensional, so it remains to consider $\NC\lneq\mathcal C\lneq\mP$. By \cite[Theorem~7.10]{levels}, $\hom_{\mC}(0,6)=\hom_{\NC}(0,6)$. The same holds in smaller degrees. Indeed, for $r<6$, put $v=N^{-1/2}\eta(1)$. For $z\in\hom_{\mC}(0,r)$,
+\[
+ z\otimes v^{\otimes(6-r)}\in\hom_{\NC}(0,6),\qquad
+ (\id_{H^r}\otimes(v^*)^{\otimes(6-r)})(z\otimes v^{\otimes(6-r)})=z\in\hom_{\NC}(0,r).
+\]
+Haar averaging projects onto the fixed space, so
+\[
+  m_r=h_\G(\chi^r)=\dim\hom_{\mC}(0,r).
+\]
+The free dimensions are the Catalan numbers \cite[Proposition~4.1(2)]{bc}. In particular
+\begin{equation}\label{e:moments}
+       (m_0,m_1,m_2,m_3,m_4,m_5,m_6)=(1,1,2,5,14,42,132).
+\end{equation}
+
+Write $A=\Cu(\G)$, $D=\dim A$ and $L_a(b)=ab$. In finite dimension the Haar state is $h_\G(a)=D^{-1}\Tr L_a$ \cite[Appendix~A2, p.~664]{wo1}, \cite[Theorem~2.2 and p.~3495]{vandaele}. For example a summand $M_d(\C)$ of $A$ contributes $d$ copies of its usual trace, one for each column. The eigenvalues $\lambda_1,\ldots,\lambda_D$ of $L_\chi$, counted with multiplicity, are nonnegative since $\chi$ is positive on every summand. Since $L_\chi^r=L_{\chi^r}$,
+\begin{equation}\label{e:powers}
+          \sum_{j=1}^D\lambda_j^r=Dm_r\qquad(r\ge1).
+\end{equation}
+
+The monic polynomial $P(t)=\det(t1-L_\chi)$ belongs to $\mathbb Z[t]$. To see why, consider the space spanned by the characters of the inequivalent irreducible representations. These characters form a basis by Schur orthogonality. There are finitely many by Peter--Weyl \cite[Proposition~4.7 and Theorems~5.7--5.8]{wo1}, \cite[\S\S1.3--1.4,1.6]{nt}. Multiplication on the left by $\chi$ has an integer matrix on this space. Its entry in row $\beta$, column $\alpha$ is the multiplicity of $\beta$ in $u\otimes\alpha$. The characteristic polynomial $F$ of this matrix is monic and integral. Cayley--Hamilton applied to the vector $1$ gives $F(\chi)=0$, so $F(L_\chi)=0$ on all of $A$. Each $\lambda_j$ is therefore an algebraic integer.
+
+Write $P(t)=\sum_{r=0}^D c_rt^{D-r}$ with $c_0=1$. Newton's identities and \eqref{e:powers} give
+\[
+     r c_r=-D\sum_{j=1}^r c_{r-j}m_j \qquad(1\le r\le D).
+\]
+All moments are integers, including those beyond six. Induction gives $c_r\in\mathbb Q$. Each $c_r$ is also a signed elementary symmetric function of algebraic integers, hence an algebraic integer. This proves the assertion about $P$.
+
+Let $n_0,n_1$ be the multiplicities of zero and one in $P$. On removing their monic factors there remains a monic $Q\in\mathbb Z[t]$, with $Q(0)Q(1)\ne0$. All its roots $a$, counted with multiplicities, are positive and distinct from one. The two integer evaluations give
+\[
+       \sum_a\log a=\log|Q(0)|\ge0,\qquad
+       \sum_a\log|a-1|=\log|Q(1)|\ge0 .
+\]
+This includes the constant polynomial with its empty sums. Consider the auxiliary function
+\[
+       L(t)=t-\tfrac34\log t-\tfrac56\log|t-1|.
+\]
+Such auxiliary functions occur in the trace problem for totally positive algebraic integers \cite{ap,siegel}. Its derivative is $(t-1/3)(t-9/4)/(t(t-1))$, so the two minima occur at $1/3$ and $9/4$. Integration of $1/t$ over $[1,3]$ and $[1,3/2]$, using the midpoint lower bound and trapezoidal upper bound for a convex function, gives
+\[
+   \log3\ge1,\qquad 2/5\le\log(3/2)\le5/12.
+\]
+Also $\log(5/4)\le1/4$. Thus
+\[
+ \begin{split}
+ L(1/3)&=\tfrac13+\tfrac34\log3+\tfrac56\log(3/2)\ \ge\ 17/12,\\
+ L(9/4)&=\tfrac94-\tfrac32\log(3/2)-\tfrac56\log(5/4)\ \ge\ 17/12.
+ \end{split}
+\]
+On summation these inequalities imply $\sum_a a\ge (17/12)(D-n_0-n_1)$. Since $m_1=1$, \eqref{e:powers} reads $D=n_1+\sum_a a$. Rearrangement gives
+\begin{equation}\label{e:rootmass}
+                         17n_0+5n_1\ge 5D .
+\end{equation}
+
+Finally take $W(t)=9-29t+18t^2-3t^3$, with $W(0)=9$ and $W(1)=-5$. Its square is
+\[
+ 81-522t+1165t^2-1098t^3+498t^4-108t^5+9t^6 .
+\]
+By \eqref{e:moments} the Haar average of this square is $23$. Counting only the eigenvalues zero and one in its regular trace and applying \eqref{e:rootmass} gives
+\[
+  23D=\sum_{j=1}^D W(\lambda_j)^2
+       \ \ge\ 81n_0+25n_1
+       \ \ge\ \tfrac{81}{17}(17n_0+5n_1)
+       \ \ge\ \tfrac{405}{17}D>23D.
+\]
+This contradiction proves the proposition.
+\end{proof}
+
+\section{Exact calculations}\label{a:computations}
+
+The accompanying program uses Python~3.10 or later and SymPy~1.14.0. No data files are required. The command is
+\begin{center}\small\ttfamily python3 On\_a\_virtual\_object\_that\_does\_not\_exist\_v4\_Checks.py\end{center}
+Append \verb|--audit-model| to include the low-degree matrix calculations described at the end of this appendix.
+
+\subsection*{Scalar comparisons}
+For either initial pair $1,y-1$ or $1,y-2$, form $p_{i+1}(y)=(y-2)p_i(y)-p_{i-1}(y)$ through $i+1=\lfloor k/2\rfloor+3$. Evaluation at $N$ gives $d_i,\ell_i$ respectively. Dividing the values at $x$ by those at $N$ gives $F_i(x),L_i(x)$. In particular the two divisors in \eqref{e:R} are
+\[
+ \lambda_i=N-\frac{2N\ell_{i-1}}{d_i},\qquad
+ \kappa_i=1-\frac{2d_{i-1}}{N\ell_{i-1}} .
+\]
+Use \eqref{e:H} and \eqref{e:R} in \eqref{e:even} or \eqref{e:odd} according to the parity of $k$.
+
+For $N=16+y$, $x=14+y$ use the enlarged upper bounds in Lemma~\ref{l:finiteN}. Write the ratio of the two sides minus one as $p(y)/q(y)$ after cancellation over $\mathbb Q$. Check $p(0),q(0)>0$ and positivity of every nonzero coefficient of each polynomial. The resulting degrees, in the order of the comparisons, are
+\[
+\begin{array}{c|rrrrrrrrrr}
+ k&7&8&9&10&11&12&13&14&15&16\\ \hline
+ \deg p&16&17&24&31&28&33&36&45&40&46\\
+ \deg q&15&15&22&28&25&29&32&40&35&40
+\end{array}
+\]
+
+At numerical parameters the only square roots occur in upper bounds. For integers $p\ge0$, $q,L>0$, set
+\[
+ t=\left\lfloor\sqrt{\lfloor pL^2/q\rfloor}\right\rfloor,\qquad
+                  t/L\le\sqrt{p/q}<(t+1)/L .
+\]
+The integer square root gives $t$ exactly. The program takes $L$ to be $10^{24}$ times a nonnegative power of two, increasing the scale for very small arguments. In particular with $c=z\lambda_v C$ it evaluates
+\[
+ D(z)^2=\tfrac12\left(c+2/d_m+\sqrt{c(c+4/d_m)}\right)
+\]
+using the upper endpoint for the radical. The same choice for both square roots in the twenty degree-eight bounds increases the result, since the arguments and summands are nonnegative. Thus dividing the exact left hand side by the computed upper bound gives a lower bound for the ratio. All decisions use rational comparisons, including those with the terminating decimals in the tables.
+
+At $x=N-2$ the program checks $7\le N\le15$ and $7\le k\le129$. It records each failure of the strict comparison and checks that the resulting list is exactly the five pairs in Lemma~\ref{l:finiteN}. The improved bounds for these pairs use the projections below. At $N=6$, $x=237/50$ the same scalar calculation covers $7\le k\le65$. The analytic estimates of Sections~\ref{s:seven} and~\ref{s:monotone} account for all larger degrees.
+
+\subsection*{Five projection norms}
+For $N=7$ and $2\le r\le6$ put
+\[
+ \begin{aligned}
+ p_{2j}&=\tfrac17 S_{j+1}^*S_{j+1} &&(0\le j<r),\\
+ p_{2j+1}&=M_{j+1,j+2}^*M_{j+1,j+2} &&(0\le j<r-1).
+ \end{aligned}
+\]
+The first projection averages the index at $j+1$ over the seven labels. The second keeps precisely the entries with $i_{j+1}=i_{j+2}$. The factor $1/7$ occurs only in the first formula since $S_x S_x^*=7\id$ and $M_{x,x+1}M_{x,x+1}^*=\id$. These projections have common kernel $W_r$.
+
+To compute $P_rZ$ for $Z=Z_r((12))$, put $v_{-1}=Z$, $\beta_0=1$, $\beta_{j+1}=(1-\beta_j/7)^{-1}$ and calculate, for $0\le j\le 2r-2$,
+\[
+ v_j=v_{j-1}+
+    \sum_{s=0}^j(-1)^{j-s+1}
+     \left(\prod_{\nu=s}^{j}\beta_\nu\right)p_s p_{s+1}\cdots p_j v_{j-1}.
+\]
+This is a form of the Jones--Wenzl recursion, cf.~\cite{wenzl}. The calculation has a direct check in each length. Every correction belongs to $\im p_s\subseteq W_r^\perp$ for the leftmost projection $p_s$ in its product. Thus $Z-v_{2r-2}\in W_r^\perp$. Applying each $p_j$ to $v_{2r-2}$ gives zero in every coordinate, so $v_{2r-2}\in W_r$. These two tests suffice to identify $P_rZ$.
+
+Permutations fixing $1,2$ commute with each $p_j$ and preserve $Z$. Store one value for each orbit of words, assigning new labels $3,4,\ldots$ in order of first appearance. In an average count all seven substitutions, including repetitions of an orbit representative. For any transposition $\sigma$, summing the entries of $v_{2r-2}$ on words $I,\sigma(\rev I)$ in even length, or $I,a,\sigma(\rev I)$ with $\sigma(a)=a$ in odd length, gives $\langle P_r Z,Z_r(\sigma)\rangle$. For $\sigma=(12)$ this gives $h_r$. In length five, taking also $(13)$ and $(34)$ gives
+\[
+ I_0=h_5,\qquad I_1=\frac{37313732}{15732437},\qquad
+ I_2=-\frac{12074984}{7452207}.
+\]
+These are the three entries used in the degree-seven comparison.
+
+\subsection*{The depth calculation}
+Use the integer scale $K=10^8$ and write $X=237K/50$. With ratios represented by lower bounds in units of $K^{-1}$, the function used in the tree recurrence of Lemma~\ref{l:graph} is
+\[
+ f(s)=
+ \begin{cases}
+ \min\bigl(X,\lfloor XK/(X-s)\rfloor\bigr),&s<X,\\
+ X,&s\ge X .
+ \end{cases}
+\]
+Indeed $f(s)/K\le\omega(s/K)$. Minima, sums and the nondecreasing function $\omega$ preserve lower bounds. Start the finite and infinite cases at $K$ and $f^{100}(0)$ respectively. Enumerate the subsets of $\{0,\ldots,11\}$ containing zero and meeting each consecutive pair. For each of the $233$ resulting sets use all subsets of the shifted set in the child assignment. The integer minimum at the first split is $332611381$. On the other side the rootward contribution is rounded down, giving the integer upper bound $X-f^5(0)=331895385$. These are the two integers compared in \eqref{e:graphnums}.
+
+\subsection*{A small check on operator order}
+For checks in low degrees one can obtain $P_i,Q_i^a,B_i^{ab}$ directly. List the words with the appropriate boundary inequalities and with no adjacent equality. Stack the matrices of the singleton cappings on these coordinates and take a rational basis matrix $V$ for their joint kernel. The projection in the surviving coordinates is $V(V^*V)^{-1}V^*$, extended by zero to the other words.
+
+The optional calculation does this at $N=6$ in lengths one and two. For each of the projections $p$ onto the lines spanned by $(1,0),(1,1),(1,2\mathrm i)$ in $\C^2$ take a block $\left(\begin{smallmatrix}p&1-p\\1-p&p\end{smallmatrix}\right)$. Interchange the second and third rows of their direct sum. The resulting magic unitary has character which fails to commute with its first diagonal entry. Direct multiplication in $M_2(\mathbb Q[\mathrm i])$ checks the ordinary character trace, \eqref{e:t}, \eqref{e:s} and the end compressions. It also checks the two lower-summand identities of Section~\ref{s:norms}, on all of $W_2$ for the shared letter and all $71$ dimensions of $W_3$ for the duplicated letter. These calculations are supplementary to the arguments of Sections~\ref{s:conditional} and~\ref{s:ordered}.
+
+\smallskip\noindent\emph{Acknowledgement.} The convention for drawing partitions follows Daniel Gromada's \texttt{partmac} diagrams used in \cite{levels}.
+
+\section*{AI declaration}
+J.P.\ McCarthy directed the investigation of Banica and Bichon's conjecture. His earlier research on exotic quantum permutation groups and maximality levels appears in \cite{analysis,levels}. The proof of maximality at moment level six in \cite{levels} had itself involved AI assistance. The idea of using conjugate-linear reflection to construct a quadratic form was the author's. ChatGPT proposed the treatment of the remaining five-dimensional kernel, including the use of rotation averages and of the square of a rotated intertwiner. The author examined and revised that argument, as described in the declaration in \cite{levels}.
+
+The investigations leading to the present paper included the extraction of crossing partitions by restrictions, cappings and projections, generation by group duals, and the consequences of the existence of an exotic quantum permutation group. Teo Banica's Hexagon programme and the uniform moment-level investigation cited in the introduction helped motivate this work.
+
+ChatGPT developed the new argument for general maximality under the author's direction. This includes the use of complementary Gram matrices with different choices of input positions, the ordered character estimates, the six-point argument using the principal graph and the reduced spectrum, and the proof of finite maximality in Appendix~\ref{a:finite}. ChatGPT also drafted and revised the exposition, prepared the exact computations and carried out algebraic and computational checks. These checks do not constitute independent human verification. The author has yet to complete his personal verification of the full proof.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{ap}
+J. Aguirre and J. C. Peral, \href{https://doi.org/10.1017/CBO9780511721274.003}{The trace problem for totally positive algebraic integers}, with an appendix by J.-P. Serre, in \emph{Number Theory and Polynomials} (J. McKee and C. Smyth, eds.), London Math. Soc. Lecture Note Ser., vol.~352, Cambridge University Press, Cambridge, 2008, pp.~1--19.
+
+\bibitem{fusion}
+T. Banica, \href{https://doi.org/10.1007/s002080050315}{Symmetries of a generic coaction}, Math. Ann. \textbf{314} (1999), 763--780.
+
+\bibitem{coaction}
+T. Banica, \href{https://jot.theta.ro/jot/archive/2005-053-001/2005-053-001-005.pdf}{The planar algebra of a coaction}, J. Operator Theory \textbf{53} (2005), 119--158.
+
+\bibitem{planar}
+T. Banica, \href{https://doi.org/10.1016/j.jfa.2004.11.002}{Quantum automorphism groups of homogeneous graphs}, J. Funct. Anal. \textbf{224} (2005), 243--280.
+
+\bibitem{pinv}
+T. Banica, \href{https://doi.org/10.5802/ambp.376}{The planar algebra of a fixed point subfactor}, Ann. Math. Blaise Pascal \textbf{25} (2018), 247--264.
+
+\bibitem{banica}
+T. Banica, \href{https://doi.org/10.1215/21562261-2019-0077}{Homogeneous quantum groups and their easiness level}, Kyoto J. Math. \textbf{61} (2021), 171--205.
+
+\bibitem{ba1}
+T. Banica, \href{https://doi.org/10.1007/978-3-031-23817-8}{\emph{Introduction to Quantum Groups}}, Springer, Cham, 2023.
+
+\bibitem{bb}
+T. Banica and J. Bichon, \href{https://doi.org/10.1515/CRELLE.2009.003}{Quantum groups acting on $4$ points}, J. Reine Angew. Math. \textbf{626} (2009), 75--114.
+
+\bibitem{bbc}
+T. Banica, J. Bichon and B. Collins, \href{https://doi.org/10.4064/bc78-0-1}{Quantum permutation groups: a survey}, in \emph{Noncommutative Harmonic Analysis with Applications to Probability}, Banach Center Publ., vol.~78, Polish Acad. Sci. Inst. Math., Warsaw, 2007, pp.~13--34.
+
+\bibitem{bc}
+T. Banica and B. Collins, \href{https://doi.org/10.1016/j.jfa.2006.09.005}{Integration over quantum permutation groups}, J. Funct. Anal. \textbf{242} (2007), 641--657.
+
+\bibitem{bs}
+T. Banica and R. Speicher, \href{https://doi.org/10.1016/j.aim.2009.06.009}{Liberation of orthogonal Lie groups}, Adv. Math. \textbf{222} (2009), 1461--1501.
+
+\bibitem{bp}
+S. Bigelow and D. Penneys, \href{https://doi.org/10.1007/s00208-013-0941-2}{Principal graph stability and the jellyfish algorithm}, Math. Ann. \textbf{358} (2014), 1--24.
+
+\bibitem{brannan}
+M. Brannan, \href{https://doi.org/10.4171/DM/430}{Reduced operator algebras of trace-preserving quantum automorphism groups}, Doc. Math. \textbf{18} (2013), 1349--1402.
+
+\bibitem{frescut}
+A. Freslon, \href{https://doi.org/10.1007/s00440-018-0863-8}{Cut-off phenomenon for random walks on free orthogonal quantum groups}, Probab. Theory Related Fields \textbf{174} (2019), 731--760. Numbering as in \href{https://arxiv.org/abs/1711.06555v2}{arXiv:1711.06555v2}.
+
+\bibitem{fr1}
+A. Freslon, \href{https://doi.org/10.1017/9781009345705}{\emph{Compact Matrix Quantum Groups and Their Combinatorics}}, London Mathematical Society Student Texts, vol.~106, Cambridge University Press, Cambridge, 2023.
+
+\bibitem{ftw}
+A. Freslon, L. Teyssier and S. Wang, \href{https://doi.org/10.1007/s00440-022-01121-4}{Cutoff profiles for quantum L\'evy processes and quantum random transpositions}, Probab. Theory Related Fields \textbf{183} (2022), 1285--1327. Numbering as in \href{https://arxiv.org/abs/2010.03273v2}{arXiv:2010.03273v2}.
+
+\bibitem{gw}
+D. Gromada and M. Weber, \href{https://doi.org/10.1007/s00220-019-03463-y}{Intertwiner spaces of quantum group subrepresentations}, Comm. Math. Phys. \textbf{376} (2020), 81--115.
+
+\bibitem{jgraph}
+V. F. R. Jones, The planar algebra of a bipartite graph, in \emph{Knots in Hellas '98}, Ser. Knots Everything, vol.~24, World Scientific, 2000, pp.~94--117.
+
+\bibitem{jplanar}
+V. F. R. Jones, \href{https://doi.org/10.53733/172}{Planar algebras, I}, New Zealand J. Math. \textbf{52} (2021), 1--107.
+
+\bibitem{mal}
+S. Malacarne, \href{https://doi.org/10.7146/math.scand.a-97320}{Woronowicz Tannaka--Krein duality and free orthogonal quantum groups}, Math. Scand. \textbf{122} (2018), 151--160.
+
+\bibitem{analysis}
+J.P.\ McCarthy, \href{https://doi.org/10.1007/s11040-025-09511-5}{Analysis for idempotent states on quantum permutation groups}, Math. Phys. Anal. Geom. \textbf{28} (2025), Article~14.
+
+\bibitem{levels}
+J.P.\ McCarthy, \emph{Maximality levels of the classical permutation group in the quantum permutation group}, \href{https://arxiv.org/abs/2603.21759}{arXiv:2603.21759}, \href{https://arxiv.org/abs/2603.21759v1}{v1}, 23 March 2026, \href{https://arxiv.org/abs/2603.21759v2}{v2}, 29 October 2026.
+
+\bibitem{mohar}
+B. Mohar, \href{https://doi.org/10.1090/S0002-9939-2010-10543-9}{A strengthening and a multipartite generalization of the Alon--Boppana--Serre theorem}, Proc. Amer. Math. Soc. \textbf{138} (2010), 3899--3909.
+
+\bibitem{nt}
+S. Neshveyev and L. Tuset, \href{https://smf.emath.fr/publications/compact-quantum-groups-and-their-representation-categories}{\emph{Compact Quantum Groups and Their Representation Categories}}, Cours Sp\'ecialis\'es, vol.~20, Soci\'et\'e Math\'ematique de France, Paris, 2013.
+
+\bibitem{siegel}
+C. L. Siegel, \href{https://doi.org/10.2307/1969025}{The trace of totally positive and real algebraic integers}, Ann. of Math. (2) \textbf{46} (1945), 302--312.
+
+\bibitem{simon}
+B. Simon, \href{https://doi.org/10.1090/pspum/079/2500498}{The Christoffel--Darboux kernel}, in \emph{Perspectives in Partial Differential Equations, Harmonic Analysis and Applications}, Proc. Sympos. Pure Math., vol.~79, Amer. Math. Soc., 2008, pp.~295--335.
+
+\bibitem{vandaele}
+A. Van Daele, \href{https://doi.org/10.1090/S0002-9939-97-04037-9}{The Haar measure on finite quantum groups}, Proc. Amer. Math. Soc. \textbf{125} (1997), 3489--3500.
+
+\bibitem{wang}
+S. Wang, \href{https://doi.org/10.1007/s002200050385}{Quantum symmetry groups of finite spaces}, Comm. Math. Phys. \textbf{195} (1998), 195--211.
+
+\bibitem{watrous}
+J. Watrous, \href{https://doi.org/10.1017/9781316848142}{\emph{The Theory of Quantum Information}}, Cambridge University Press, Cambridge, 2018.
+
+\bibitem{wenzl}
+H. Wenzl, On sequences of projections, C. R. Math. Rep. Acad. Sci. Canada \textbf{9} (1987), 5--9.
+
+\bibitem{wo1}
+S. L. Woronowicz, \href{https://doi.org/10.1007/BF01219077}{Compact matrix pseudogroups}, Comm. Math. Phys. \textbf{111} (1987), 613--665.
+
+\bibitem{wor}
+S. L. Woronowicz, \href{https://doi.org/10.1007/BF01393687}{Tannaka--Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups}, Invent. Math. \textbf{93} (1988), 35--76.
+
+\bibitem{hex1}
+Claude and Teo, \href{https://hexagonmath.org/2611.00001v1}{On the maximality conjecture for quantum permutation groups}, Hexagon 2611.00001v1, 2 November 2026. Experimental manuscript written by Claude Opus with the help of Teo Banica.
+
+\bibitem{hex2}
+J.P.\ McCarthy (contributor), \href{https://hexagonmath.org/2612.00933v1}{A uniform extension of the moment-level maximality results of Banica and Palcoux}, Hexagon 2612.00933v1, 9 December 2026. Experimental AI-produced manuscript under the contributor's direction. \href{https://github.com/JPMcCarthy101/moment-nine-maximality/releases/tag/v1.0.0}{Computational supplement, v1.0.0}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,14 @@
+Python 3.12.16 SymPy 1.14.0
+Direct operator model in length 1: ranks, boundary and lower compressions, three traces passed
+Direct operator model in length 2: ranks, boundary and lower compressions, three traces passed
+Classical comparison leaves [(7, 7), (7, 8), (7, 9), (7, 10), (7, 11)]
+Squared projection norms {2: Fraction(4, 3), 3: Fraction(1070, 203), 4: Fraction(560680, 92713), 5: Fraction(3535087400, 141591933), 6: Fraction(6841101136480, 236667544773)}
+Incidence component 4211056/339549
+N=7, degree 7, lower/upper ratio 1.172256190
+N=7, degree 8, lower/upper ratio 1.017073112
+N=7, degree 9, lower/upper ratio 1.119091862
+N=7, degree 10, lower/upper ratio 1.172348962
+N=7, degree 11, lower/upper ratio 1.230399949
+Admissible depth patterns 233 bounds in 1e-8 units 332611381 331895385
+Smallest six-point ratios [(7, 1.021542822), (8, 1.048881701), (9, 1.140785179)]
+All exact comparisons passed.
